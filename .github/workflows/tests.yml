@@ -1,0 +1,23 @@
+# Runs the offline tests and the lint on every push and pull request.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Some tests make git commits in temporary repositories.
+      - run: |
+          git config --global user.name "HW3 tests"
+          git config --global user.email "hw3-tests@example.com"
+      - run: uv run --frozen pytest -q
+      - run: uvx ruff check
