@@ -23,7 +23,7 @@ import subprocess
 import threading
 import time
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 
 FETCH_EVERY = 30 * 60
 FETCH_TIMEOUT = 20

@@ -29,7 +29,7 @@ PAGE = 50         # results sent at a time; the screen's "Show 50 more" asks for
 
 def engine():
     """The search package, imported the first time a request needs it."""
-    from finder import search  # noqa: PLC0415
+    from finder import search
     return search
 
 

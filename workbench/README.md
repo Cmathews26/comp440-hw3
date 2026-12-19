@@ -18,7 +18,7 @@ uv run python -m workbench --port 8460  # look for a free port from 8460
 It serves the repository it sits in, with that repository's `steps.toml`. If port 8450 is taken
 it uses the next free one and prints it (other course tools use 8440). If the page is already
 running for this folder, it says where and opens that instead of starting a second one. It needs
-Python 3.11 or later; `.python-version` asks `uv` for 3.12.
+Python 3.12 or later; `.python-version` asks `uv` for 3.12.
 
 ## What it does by itself
 

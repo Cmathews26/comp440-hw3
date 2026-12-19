@@ -570,7 +570,7 @@ def test_one_conversation_can_serve_several_steps_and_each_record_follows_its_st
     assert b.state == "moved on" and "went on to step 1a" in b.now and not b.busy
     assert a1.state != "moved on"                      # old test times: "stopped", not "moved on"
     assert hub.worked_in() == {"0b": [sid], "1a": [sid]}
-    flags = f"--model claude-opus-5-5 --effort medium --setting-sources user"
+    flags = "--model claude-opus-5-5 --effort medium --setting-sources user"
     # Back to 1a: reopen the conversation as it is. Back to 0b: reopen it and move it back onto 0b.
     assert a1.back_command().startswith(f"claude --resume {sid} {flags} --settings .workbench/1a.json ")
     assert not a1.back_command().endswith('."')
@@ -757,7 +757,7 @@ def test_the_page_offers_both_ways_and_only_the_command_for_the_first_step(tmp_p
              {"command": "claude -n z", "continue_prompt": "Start step 0b. Read it.", "back_command": "claude --resume z"},
              {"command": "claude -n w", "continue_prompt": None, "back_command": "claude --resume w"}]
     run += "\n" + "\n".join(f"console.log(JSON.stringify(claudeBoxes({json.dumps(c)})));" for c in cases)
-    out = [json.loads(x) for x in subprocess.run([node, "-e", run], capture_output=True, text=True).stdout.splitlines()]
+    out = [json.loads(x) for x in subprocess.run([node, "-"], input=run, capture_output=True, text=True).stdout.splitlines()]
     labels_of = lambda html_text: __import__("re").findall(r'<span class="label">([^<]*)</span>', html_text)  # noqa: E731
     assert labels_of(out[0]) == ["Start a new Claude session"]
     assert labels_of(out[1]) == ["Continue in the Claude session you have open", "Or start a new Claude session"]
@@ -869,7 +869,7 @@ def test_a_code_span_or_a_link_in_a_task_or_question_shows_as_such_and_nothing_e
         "`[not a link](/x)` stays code": "<code>[not a link](/x)</code> stays code",
     }
     run = helpers + "\n" + "\n".join(f"console.log(codeText({json.dumps(q)}));" for q in cases)
-    out = subprocess.run([node, "-e", run], capture_output=True, text=True).stdout.splitlines()
+    out = subprocess.run([node, "-"], input=run, capture_output=True, text=True).stdout.splitlines()
     assert out == list(cases.values())
 
 
@@ -945,7 +945,7 @@ def run_layout_js(calls, setup=""):
     trim_line = next(x for x in lines if x.startswith("const trim ="))
     run = "\n".join(lines[first:last] + [trim_line, page_function(js, "leftCol"), page_function(js, "counts"), setup]) \
         + "\n" + "\n".join(f"console.log(JSON.stringify({c}));" for c in calls)
-    done = subprocess.run([node, "-e", run], capture_output=True, text=True)
+    done = subprocess.run([node, "-"], input=run, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr[-2000:]
     return [json.loads(x) for x in done.stdout.splitlines()]
 
@@ -994,7 +994,7 @@ def test_one_due_date_is_said_once_at_the_top_and_different_ones_on_each_part():
              f"dueText({json.dumps(differ)}, {json.dumps(differ[0])})", f"dueText({json.dumps(differ)}, {json.dumps(differ[2])})",
              "dueText([], null)"]
     run = "\n".join(helpers) + "\n" + "\n".join(f"console.log(JSON.stringify({c}));" for c in calls)
-    out = [json.loads(x) for x in subprocess.run([node, "-e", run], capture_output=True, text=True).stdout.splitlines()]
+    out = [json.loads(x) for x in subprocess.run([node, "-"], input=run, capture_output=True, text=True).stdout.splitlines()]
     assert out[0] == {"same": True, "top": "Everything is due 8:00am Tuesday, November 24."}
     assert out[1] == out[0]                                   # said even when every step is done
     assert out[2] == {"same": False, "top": "Part 0 is due 8:00am Thursday, November 12"}
@@ -1141,7 +1141,7 @@ def run_page_js(calls):
     first = next(i for i, x in enumerate(lines) if x.startswith("const esc ="))
     last = next(i for i, x in enumerate(lines) if x.startswith("// Replace an element's HTML"))
     run = "\n".join(lines[first:last]) + "\n" + "\n".join(f"console.log(JSON.stringify({c}));" for c in calls)
-    return [json.loads(x) for x in subprocess.run([node, "-e", run], capture_output=True, text=True).stdout.splitlines()]
+    return [json.loads(x) for x in subprocess.run([node, "-"], input=run, capture_output=True, text=True).stdout.splitlines()]
 
 
 def test_a_steps_summary_is_not_shown_a_second_time_in_its_instructions():

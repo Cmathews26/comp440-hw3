@@ -13,11 +13,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-import agent  # noqa: E402
-import baselines  # noqa: E402
-import evaluate  # noqa: E402
-import reference_loop  # noqa: E402
-import wiki  # noqa: E402
+import agent
+import baselines
+import evaluate
+import reference_loop
+import wiki
 
 
 def tool_use(name, args, i):
@@ -504,7 +504,7 @@ def test_one_search_unwraps_only_a_wholly_quoted_query():
         claude = ScriptedClaude([reply(query, stop="end_turn"), reply(answer, stop="end_turn")])
         queries = []
         baselines.one_search("claim", client=claude,
-                             search=lambda q: queries.append(q) or "1. Forrest Gump: snippet",
+                             search=lambda q, queries=queries: queries.append(q) or "1. Forrest Gump: snippet",
                              read=lambda title: "page text")
         assert queries == [searched]
 

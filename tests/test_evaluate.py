@@ -12,8 +12,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-import evaluate  # noqa: E402
-import wiki  # noqa: E402
+import evaluate
+import wiki
 
 ITEMS = [{"id": f"c{i}", "claim": f"claim {i}", "source": "hover", "label": "SUPPORTED", "hops": 2}
          for i in range(12)]

@@ -137,7 +137,7 @@ INTERRUPTED = "[Request interrupted by user"
 
 
 class StepSession:
-    def __init__(self, hub: "Hub", step: Step):
+    def __init__(self, hub: Hub, step: Step):
         self.hub, self.step = hub, step
         self.lock = threading.Lock()
         self.events: list[dict] = []

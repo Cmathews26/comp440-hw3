@@ -21,12 +21,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-import agent  # noqa: E402
-import check_loop  # noqa: E402
-import evaluate  # noqa: E402
-from viewer import __main__ as standalone  # noqa: E402
-from viewer import app  # noqa: E402
-from viewer import runs as R  # noqa: E402
+import agent
+import check_loop
+import evaluate
+from viewer import __main__ as standalone
+from viewer import app
+from viewer import runs as R
 
 HOVER = [
     {"id": "h1", "claim": "Alpha Person was born in Paris.", "source": "hover", "label": "SUPPORTED",

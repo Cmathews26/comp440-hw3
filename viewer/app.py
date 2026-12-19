@@ -130,7 +130,7 @@ def static(name: str):
 
 def shell(title: str, body: str, crumbs: list | None = None) -> str:
     trail = [a(link("/"), "Your runs")] + (crumbs or [])
-    back = f'<a class="home" href="/">Back to the homework page</a>' if PREFIX else ""
+    back = '<a class="home" href="/">Back to the homework page</a>' if PREFIX else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -898,7 +898,7 @@ def articles_html(item: dict, reads: list) -> str:
     marks = [(name, row, dict(R.articles_read(item, row))) for name, row in reads if row is not None]
     for title in (R.article_title(t) for t in item["articles"]):
         bits = []
-        for name, row, seen in marks:
+        for name, _row, seen in marks:
             n = seen.get(title)
             who = f"the agent in {name}" if name else "the agent"
             if n:
@@ -1270,7 +1270,7 @@ def compare_page(repo: Path, q: dict) -> str:
                    '<th scope="col">Claim</th><th scope="col">Label</th><th scope="col" class="num">Number of articles</th>'
                    '<th scope="col">Version</th><th scope="col">A</th><th scope="col">B</th>'
                    '<th scope="col">Both traces</th></tr></thead><tbody>')
-        for n, (i, m, kind) in enumerate(shown, 1):
+        for n, (i, m, _kind) in enumerate(shown, 1):
             item = A.items[i]
             href = link("/compare", a=A.rel, b=B.rel, id=i, m=m, kind=kind_f, mf=meth_f)
             out.append(f'<tr><td class="num">{n}</td><td class="claimcell">{a(href, e(item["claim"]))}</td>'

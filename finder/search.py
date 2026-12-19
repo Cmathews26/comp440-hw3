@@ -41,13 +41,13 @@ def read(name):
         return json.load(file)
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def claims():
     """Every claim the finder can offer, loaded once."""
     return read("claims.json.gz")
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def claims_by_id():
     """Every claim the finder can offer, as {id: claim}, made once."""
     return {claim["id"]: claim for claim in claims()}
@@ -65,7 +65,7 @@ def searched_text(claim):
     return html.unescape(" ".join([claim["claim"], *claim["articles"], *descriptions]))
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def keyword_index():
     """For each word, the claims that contain it and how often; and each claim's length in words."""
     claims_with = {}
@@ -101,7 +101,7 @@ def keyword_counts(query):
     return {"any": len(set.union(*found)), "all": len(set.intersection(*found))}
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def word_vectors():
     """Each word's vector: {word: [128 whole numbers from -127 to 127]}, loaded once."""
     return read("word_vectors.json.gz")
@@ -121,7 +121,7 @@ def unit(v):
     return [x / length for x in v] if length else v
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def claim_vectors():
     """Each claim's vector, scaled to length 1, in the order of claims(); loaded once."""
     return [unit(v) for v in read("claim_vectors.json.gz")]

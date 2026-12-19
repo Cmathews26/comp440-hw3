@@ -522,7 +522,7 @@ class App:
         if str(self.repo) not in sys.path:
             sys.path.insert(0, str(self.repo))
         try:
-            from viewer import app as viewer   # noqa: PLC0415  imported when first asked for
+            from viewer import app as viewer   # imported when first asked for
         except ModuleNotFoundError as err:
             if err.name in ("viewer", "viewer.app"):
                 return 200, "text/html; charset=utf-8", NO_VIEWER.encode(), {}
@@ -537,7 +537,7 @@ class App:
         if str(self.repo) not in sys.path:
             sys.path.insert(0, str(self.repo))
         try:
-            from finder import web as finder   # noqa: PLC0415  imported when first asked for
+            from finder import web as finder   # imported when first asked for
         except ModuleNotFoundError as err:
             if err.name in ("finder", "finder.web"):
                 return 200, "text/html; charset=utf-8", NO_FINDER.encode()
