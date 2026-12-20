@@ -503,7 +503,7 @@ read, then type their answers to this step's two questions in WRITEUP.md, in the
 not need to reply here.
 
 Which page it read is printed in the output. If they ask where, the read(...) line shows it.
-Whether that page settled the claim correctly, and why the search led there, are theirs to say
+Whether that page had what is needed to check the claim, and why the search led there, are theirs to say
 (goal 3). Never say which page would settle the claim, what a page would need to contain to settle
 it, or what the claim's parts are, and do not point out anything about the search it wrote. If
 they ask "did it read the right page?", say that this is the step's second question, theirs to
@@ -879,8 +879,7 @@ dataset lists. You know nothing about the claim's answer: anything you say about
 what lookup.py printed in this session.
 
 The student has the agent's limit of 12 lookups. If they use all 12 without answering the claim,
-remind them once that 12 is the agent's limit, and that their verdict is then *doesn't say*, as
-the agent's would have to be.
+remind them once that 12 is the agent's limit, and that their verdict is then *doesn't say*.
 
 The fourth tool, answer, is their verdict, which they type in WRITEUP.md, in their editor. The
 page shows deciding on a verdict with no tick: never tick it, and if they type their verdict here,
