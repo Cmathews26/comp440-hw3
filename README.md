@@ -147,8 +147,7 @@ credit, takes about 2 hours more, and its run about 6 minutes.
   step 1a, and **the reference loop**, `reference_loop.py`, until then. In the loop, the model picks the
   next lookup, reads what comes back, and decides when to answer.
 - A **tool** is one of the four things the agent can call: `search`, `read`, `wikidata` and `answer`. A
-  **lookup** is a call to one of the first three. The agent's limit is 12 lookups for one claim. A claim
-  that reaches the limit without an answer gets no verdict, which counts as wrong.
+  **lookup** is a call to one of the first three. The agent's limit is 12 lookups for one claim.
 - A **trace** is the agent's lookups and answers for one claim, in order, with what each lookup returned.
   An **entry** is one numbered line of a trace, a lookup or an answer.
 - **The model** is Claude Haiku, the small LLM that the agent and both baselines call. **Claude** is your
