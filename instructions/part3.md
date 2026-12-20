@@ -21,24 +21,26 @@ match the dataset's label.
 2. Click "Clear the filters", then set "Result" in "The agent" box to "does not match the dataset's label
    (any reason)"; leave "Order" at "Order of the claims file".
 3. Click row 1 and read "The agent's trace", one entry at a time.
-4. Give it one of these labels, without telling Claude, and decide whether the dataset's label is right:
+4. Decide which of these kinds of failure it is, without telling Claude, and decide whether the dataset's
+   label is right:
    - *wrong page*: The agent never found the page that settles the claim.
    - *stopped too early*: The agent answered before checking every piece of the claim.
    - *misread*: The agent read the right page and drew the wrong conclusion.
    - *forced a verdict*: The agent answered *supported* or *refuted* when Wikipedia does not settle the claim.
    - *Wikipedia is missing or wrong*: The agent did what it should, and Wikipedia lacks the fact or has it wrong.
    - *the dataset's label is wrong*: The agent's verdict is right, and the dataset's label is not. If you
-     answer no under "Is the dataset's label right?", give this label.
-   - If none of these fits, give a label of your own.
+     answer no under "Is the dataset's label right?", choose this kind.
+   - If none of these fits, name a kind of your own.
 5. Fill in its row of the table in `WRITEUP.md`, in your editor, under 3a. In the results viewer, click
    "Next →" and do the same for each row up to row 8.
-6. Ask Claude to label the same claims. It gives its labels without seeing yours.
-7. Ask Claude to add its labels to the "Claude's label" column, or type them in yourself, in your editor.
+6. Ask Claude to sort the same claims. It does so without seeing how you sorted them.
+7. Ask Claude to add its kinds of failure to the last column of your table, or type them in yourself, in
+   your editor.
 8. Type your answers to the two questions in `WRITEUP.md`, in your editor, under 3a.
 
-**Interpreting output:** Claude labels from the traces alone, and may give *the dataset's label is
-wrong* when the evidence the agent quoted goes against the label. It will not tell you which label to
-give a trace, or say which of you is right.
+**Interpreting output:** Claude sorts from the traces alone, and may choose *the dataset's label is
+wrong* when the evidence the agent quoted goes against the label. It will not tell you which kind of
+failure a trace shows, or say which of you is right.
 
 **Write-up:** In `WRITEUP.md`, under 3a, fill in the table and answer:
 
@@ -108,7 +110,7 @@ give the same answer every time, so a difference of a few claims between the two
   session continued from another step. Approve the change, or start a new session with the command the
   homework page shows for this step, which does not ask.
 - The run stops partway. Run the same command again; it keeps every claim it already finished.
-- The run says its folder has saved results from an earlier version of your agent: you changed
+- The run says its folder has saved results from before your agent changed: you changed
   `instructions.md`, `agent.py`, `wiki.py` or your loop since it started. To start over with the agent
   as it is now, for the same time and cost again, run
   `uv run python evaluate.py data/eval.jsonl --methods agent --out runs/part3/after --fresh`.
@@ -148,7 +150,8 @@ Submitting section says.
 
 Part 3 is extra credit. At a minimum I am looking for the following:
 
-- Failure labels: 35% - Each label in 3a is backed by the entry of the trace that shows it, you say
+- Kinds of failure: 35% - Each kind of failure you name in 3a is backed by the entry of the trace that
+  shows it, you say
   whether the dataset's label is right, and you explain where you and Claude disagreed.
 - Your change: 30% - Your 3b change targets your most common failure, and you report its effect on
   your evaluation claims and on your failures from 3a.

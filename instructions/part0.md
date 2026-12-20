@@ -54,7 +54,7 @@ with the whole class. `.env` is never committed and no Claude session reads it. 
 chat, because your conversations are saved in `TRANSCRIPT.md` and pushed to GitHub, where anyone can read
 them.
 
-## 0b. Ask the model to assess a claim without tools
+## 0b. Ask the model to check a claim without tools
 
 In this step you find out how well the model checks a single claim about Persian Surgery Dervishes from
 memory alone, with no lookups. This is the no-tools baseline, the simplest of the three versions (no
@@ -139,9 +139,9 @@ The claim you check in Part 0:
 **Words in this step:** *The agent* is the program in `agent.py` and its loop, in which the model picks
 the next lookup, reads what comes back, and decides when to answer. A *lookup* is one call to `search`,
 `read` or `wikidata`; `wikidata` asks Wikidata (wikidata.org) for one fact, such as a date of birth. A
-*trace* is the agent's lookups for one claim, in order, with what each returned (not an error report). An
-*entry* is one numbered line of a trace: a lookup or an answer. The *evidence* is the sentences quoted
-from Wikipedia that a verdict is based on.
+*trace* is the agent's lookups and answers for one claim, in order, with what each lookup returned (not
+an error report). An *entry* is one numbered line of a trace: a lookup or an answer. The *evidence* is
+the sentences quoted from Wikipedia that a verdict is based on.
 
 **Actions:**
 

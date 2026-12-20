@@ -40,7 +40,7 @@ LOOP_CHECK = ["Bash(uv run python check_loop.py)", "Bash(uv run pytest:*)"]
 EXPECTED = {
     "0a": (0, "0a. Get your copy running", [".env", "runs/part0/setup-check.txt"],
            ["Bash(uv sync)", "Bash(uv --version)", "Bash(uv run python check_setup.py)", "Bash(uv run pytest:*)"], 20),
-    "0b": (0, "0b. Ask the model to assess a claim without tools", ["runs/part0/no-tools-*.json"], CHECK, 10),
+    "0b": (0, "0b. Ask the model to check a claim without tools", ["runs/part0/no-tools-*.json"], CHECK, 10),
     "0c": (0, "0c. Give it one search", ["runs/part0/one-search-*.json"], CHECK, 15),
     "0d": (0, "0d. Run the agent and read its trace", ["runs/part0/agent-*.json"], CHECK, 15),
     "1a": (1, "1a. Design the loop", ["runs/part1/loop-check.txt"], LOOP_CHECK + ["Edit(my_loop.py)"], 45),
@@ -129,10 +129,10 @@ TASKS = {
     "2b": ["In the results viewer, check the quoted evidence for the first five claims where the agent "
            "answered \"supported\" or \"refuted\"."],
     "3a": ["In the results viewer, read the trace of each of the first eight failures (Actions says how to "
-           "find them), and in your editor label each one in the table under 3a, with the entry of the trace "
+           "find them), and in your editor give each one's kind of failure in the table under 3a, with the entry of the trace "
            "that shows it, and say whether the dataset's label is right.",
-           "Ask Claude to label the same claims. It gives its labels without seeing yours.",
-           "Put Claude's labels in the last column of your table: ask Claude to, or type them in your editor."],
+           "Ask Claude to sort the same claims. It does so without seeing how you sorted them.",
+           "Put Claude's kinds of failure in the last column of your table: ask Claude to, or type them in your editor."],
     "3b": ["Make your loop count tokens: add it to your outline and ask Claude to translate it again (or add "
            "it to Python you wrote yourself), then ask Claude to run the check until the line \"Count the "
            "tokens (extra credit)\" says ok.",

@@ -8,7 +8,7 @@ order, and what the loop counts and remembers, is the agent's logic, and it is
 what you write.
 
     talk = Conversation(claim, client, system, messages, trace, read_so_far, lookup)
-    reply = talk.ask()            # the model's next step
+    reply = talk.ask()            # the model's next reply
     reply.answer                  # the answer it gave, or None if it gave none
     reply.lookups                 # the lookups it asked for (empty if none)
     reply.calls                   # every tool call in the reply, lookups and answer alike
@@ -21,8 +21,8 @@ what you write.
     talk.stop(why, steps)         # what the loop returns with no verdict
                                   # (both take a token count last, once the loop keeps one: 3b)
 
-ask() always gives back a next step. If a reply asks for nothing, ask() sends
-the model a reminder to answer and asks once more. If the model still asks for
+ask() always gives back a reply that asks for lookups or gives an answer. If a
+reply asks for nothing, ask() sends the model a reminder to answer and asks once more. If the model still asks for
 nothing, or if it refuses to check the claim, ask() gives back an answer with
 no verdict, which talk.accept() turns into a stop with no verdict. The trace
 records the reminder and the refusal.
@@ -71,7 +71,7 @@ def no_verdict(why):
 
 
 class Reply:
-    """One reply from the model: its next step."""
+    """One reply from the model."""
 
     def __init__(self, response, usage=None, why=None):
         self.refused = response.stop_reason == "refusal"
@@ -112,8 +112,8 @@ class Conversation:
         return response
 
     def ask(self):
-        """Ask the model for its next step, sending it the whole conversation so far, and return
-        its reply. A reply that asks for nothing gets the reminder to answer and one more ask; a
+        """Ask the model for its next reply, sending it the whole conversation so far, and return
+        it. A reply that asks for nothing gets the reminder to answer and one more ask; a
         reply that still asks for nothing, or a refusal, comes back as an answer with no verdict, and
         so does every ask once the model has been called self.most_asks times for this claim."""
         if self.asked >= self.most_asks:

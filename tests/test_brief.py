@@ -18,7 +18,7 @@ WRITEUP = ROOT / "WRITEUP.md"
 PARTS = {
     0: ("Set up and check one claim", "instructions/part0.md", [
         "0a. Get your copy running",
-        "0b. Ask the model to assess a claim without tools",
+        "0b. Ask the model to check a claim without tools",
         "0c. Give it one search",
         "0d. Run the agent and read its trace",
     ]),
@@ -210,8 +210,8 @@ def section_1a():
 # README, and in 1a's brief, word for word.
 LOOP_DESCRIPTION = (
     "Your loop should repeatedly call the model with the message history so far, and ask for its next "
-    "step. It should check whether the model has given an answer yet. If not, it should make the lookups "
-    "that step asks for, and add what they return to the history. It should also pay attention to "
+    "reply. It should check whether the model has given an answer yet. If not, it should make the lookups "
+    "that reply asks for, and add what they return to the history. It should also pay attention to "
     "whether the loop has reached its limit: a claim that runs out of lookups cannot be decided.")
 
 
@@ -495,9 +495,10 @@ def test_2a_says_runs_with_no_verdict_are_not_an_error():
     Troubleshooting says to start the run again when its tables end with a line about runs that
     stopped with an error. A student could read the two as one and start a needless run."""
     page = one_line(sections((ROOT / "instructions/part2.md").read_text(encoding="utf-8"))["2a. Compare accuracy"])
-    assert ("- The tables end with \"N runs gave no verdict\". That is not an error: the run is finished, and "
-            "those claims count as wrong.") in page
-    assert "its tables end with a line saying some runs stopped with an error. Run" in page   # still there
+    assert ("- The tables end with a line that starts \"Results with no verdict\". That is not an error: the "
+            "run is finished, and those claims count as wrong.") in page
+    assert ("its tables end with a line that starts \"Results not saved because of an error\". Run"
+            in page)   # still there
 
 
 def test_0d_asks_about_wikidata_and_says_how_to_find_out():

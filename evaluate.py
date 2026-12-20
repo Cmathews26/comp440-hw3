@@ -108,7 +108,7 @@ def saved(path):
 
 
 def check_saved_agent(out_dir, items):
-    """Results saved by an earlier version of the agent are easy to mistake for
+    """Results saved before the agent changed are easy to mistake for
     new ones. Say so, and refuse to mix old and new results in one folder, unless
     only the homework page's Update came between them (versions_before_updates())."""
     done = saved(out_dir / "agent.jsonl")
@@ -125,12 +125,12 @@ def check_saved_agent(out_dir, items):
         return
     why = "instructions.md, agent.py, wiki.py or the agent's loop has changed since"
     if todo:
-        sys.exit(f"Stopped: {out_dir} has {len(old)} saved results from an earlier version of "
-                 f"your agent ({why}), and {len(todo)} still to run. Mixing the two would "
+        sys.exit(f"Stopped: {out_dir} has {len(old)} saved results from before your agent "
+                 f"changed ({why}), and {len(todo)} still to run. Mixing the two would "
                  "give results you could not interpret. To start this run over with the agent "
                  "as it is now, add --fresh to the command.")
-    NOTES.append(f"Note: the agent's saved results in {out_dir} were made by an earlier version "
-                 f"of your agent ({why}), and nothing was run again. That is fine if you meant "
+    NOTES.append(f"Note: the agent's saved results in {out_dir} were made before your agent "
+                 f"changed ({why}), and nothing was run again. That is fine if you meant "
                  "to keep them. To replace them with a new run, add --fresh to the command.")
 
 # The dataset labels, as the three verdicts the agent can give.
@@ -240,17 +240,16 @@ def report(items, results_by_method, out_dir=None):
         elif money:
             line += f"{'-':>10}{'-':>10}"
         say(line)
-    every_run = [r for rows in results_by_method.values() for r in rows]
-    failed = sum("error" in r for r in every_run)
-    no_verdict = sum(r["verdict"] is None for r in every_run) - failed
+    every_result = [r for rows in results_by_method.values() for r in rows]
+    failed = sum("error" in r for r in every_result)
+    no_verdict = sum(r["verdict"] is None for r in every_result) - failed
     if no_verdict:
-        say(f"\n{no_verdict} runs gave no verdict (for example a refusal, or out of lookups). "
+        say(f"\nResults with no verdict: {no_verdict} (for example a refusal, or out of lookups). "
             "They count as wrong. The results viewer lists them on this run's page, under "
             "\"Claims with no verdict, or that stopped with an error\".")
     if failed:
-        say(f"\n{failed} runs stopped with an error, such as Wikipedia refusing requests. "
-            "They count as wrong above, but they were not saved: run the same command "
-            "again to retry them.")
+        say(f"\nResults not saved because of an error: {failed} (such as Wikipedia refusing requests). "
+            "They count as wrong above. Run the same command again to retry them.")
     text = "\n".join(lines)
     print(text, flush=True)
     if out_dir is not None:

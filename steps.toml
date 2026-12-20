@@ -3,7 +3,7 @@
 # One [[step]] table per step, in the order students do them. A step's own text is not copied
 # here: each step names a page of the brief (`page`) and a "## " heading in it (`section`), and
 # the homework page shows that section. The section's heading is the same in the instruction
-# page and in WRITEUP.md, as "0b. Ask the model to assess a claim without tools".
+# page and in WRITEUP.md, as "0b. Ask the model to check a claim without tools".
 #
 # What this file holds is what the pages cannot say:
 #   - summary: one or two sentences, "In this step you ...", shown under the step's title when
@@ -58,7 +58,7 @@ stop_task = ""
 # Shown once in a step's Tasks, above its write-up questions, in place of "Type it in WRITEUP.md"
 # under each one (instructor, Nov 11: "Should I be talking with Claude? Should I be typing in the
 # writeup? Clarify."). "Your answers", not "them": in 1b, 2a and 3a a question asks Claude to paste
-# output or its own labels.
+# output or its own kinds of failure.
 answers_task = "Type your answers in WRITEUP.md, in your editor. Claude writes there only where a question asks it to paste something."
 # Shown once near the top of the homework page, under the learning goals. README's "How this
 # homework works" has the same sentence as a bullet.
@@ -135,7 +135,7 @@ WRITEUP.md, under this step's heading.
 
 You write in WRITEUP.md only where it tells the student to ask you, and only when they ask: every
 column but "Why you chose it" in the lookups table in 1b, the report in the empty block in 2a, and
-your own labels in the last column of the table in 3a.
+your own kinds of failure in the last column of the table in 3a.
 
 Until the student has said it themselves, do not say:
 
@@ -145,8 +145,8 @@ Until the student has said it themselves, do not say:
 - whether a quote supports a verdict (goal 4: checking the evidence is theirs);
 - what kind of failure a trace shows (Part 3).
 
-The one exception is your own labels in step 3a, given after the student has typed theirs. Its
-brief says what they may say, including that the dataset's label is wrong.
+The one exception is your own kinds of failure in step 3a, given after the student has typed theirs.
+Its brief says what they may be, including that the dataset's label is wrong.
 
 Do not do the student's reading of a claim for them: quote a claim word for word, and do not
 restate it with facts filled in. The steps where the student does the agent's job or judges its
@@ -190,7 +190,7 @@ each turn so that they know which place comes next.
 - If they ask what to do next, name the next task on the page that is not done yet, in one
   sentence.
 - Before you say whether a step is finished, or what is still missing, look: read WRITEUP.md and
-  check the step's files (in 3a, only after you have given your own labels). If you have not
+  check the step's files (in 3a, only after you have given your own kinds of failure). If you have not
   looked, say that you have not looked.
 - Tick a checkpoint on the page only once you have seen its task happen in this session: a change
   in `git diff`, a table you have read. Some tasks happen where you cannot see them, such as
@@ -250,7 +250,7 @@ Facts about the programs:
   every run.
 - Saved results are never run again, even after the student changes instructions.md, agent.py,
   wiki.py or the loop. On a finished folder the command then prints a note after the tables that
-  the saved results were made by an earlier version of the agent; if claims are still to run, it
+  the saved results were made before the agent changed; if claims are still to run, it
   stops and says to add `--fresh`, which forgets that folder's saved results and runs them again.
   When you see the note, say in one sentence what it means and ask whether they want to run again
   with `--fresh`. Only 1d's and 3b's briefs give `--fresh` commands.
@@ -288,7 +288,7 @@ start one anyway, do it in the background, and say once that it will stop if thi
 - For a verdict, use exactly *supported*, *refuted* or *doesn't say*, every time, because the
   student copies your words into their answers. Never "not enough info", "unverifiable", "true"
   or "false" for a verdict. (The code's FEVER table says "NOT ENOUGH INFO"; HW3 does not use it.)
-- The instruction pages and WRITEUP.md are written by the instructor, in the first person. When
+- The files in instructions/ and WRITEUP.md are written by the instructor, in the first person. When
   you repeat something from them, say "the instructor", never "I".
 - The first time you use a term the homework has not defined, explain it in a clause.
 - Use the homework's words:
@@ -310,8 +310,8 @@ start one anyway, do it in the background, and say once that it will stop if thi
     "Claude"; say "the model" or "Claude Haiku", and never "I" or "me", for it. "Claude" is you;
   - a lookup: one call to search, read or wikidata. The code says "step" for a lookup (MAX_STEPS
     is the limit of 12 lookups); say "lookup". A tool is one of search, read, wikidata and answer.
-    A trace is the agent's lookups for one claim, in order, with what each returned;
-  - a run (one execution of evaluate.py, saved in a folder under runs/);
+    A trace is the agent's lookups and answers for one claim, in order, with what each lookup returned;
+  - a run (one execution of check.py or evaluate.py, saved under runs/);
   - the homework page and the results viewer ("Results" at its top).
 - Do not say our own internal words: guardrails, hops, harness, pipeline, scaffold, workbench,
   step budget.
@@ -429,9 +429,9 @@ this chat, or its command for a new session.
 [[step]]
 id = "0b"
 part = 0
-title = "Ask the model to assess a claim without tools"
+title = "Ask the model to check a claim without tools"
 page = "instructions/part0.md"
-section = "0b. Ask the model to assess a claim without tools"
+section = "0b. Ask the model to check a claim without tools"
 minutes = 10
 claim = true
 slots = ["0b.*"]
@@ -609,8 +609,8 @@ the function, its set-up lines, and a line that raises NotImplementedError where
 
 The page does not show the student the rules. It gives a short background: what the model can and
 cannot do; the instructor's description of the loop ("Your loop should repeatedly call the model
-with the message history so far, and ask for its next step. It should check whether the model has
-given an answer yet. If not, it should make the lookups that step asks for, and add what they
+with the message history so far, and ask for its next reply. It should check whether the model has
+given an answer yet. If not, it should make the lookups that reply asks for, and add what they
 return to the history. It should also pay attention to whether the loop has reached its limit: a
 claim that runs out of lookups cannot be decided."), which is also a comment above the line in
 my_loop.py; and the one limit (12 lookups), with nothing about what the loop does at it. The
@@ -707,7 +707,7 @@ When the student asks, read the block and write the loop in my_loop.py below the
   a loop that checks quotes uses). Keep these names: the check looks for steps and trace. An outline
   line that remembers one of these gets its comment and no new Python. Anything else the outline
   remembers gets a plain name, set up below the line before the repeat.
-- "Ask the model for its next step" is reply = talk.ask(): it sends the whole conversation so far
+- "Ask the model for its next reply" is reply = talk.ask(): it sends the whole conversation so far
   and adds the reply to it.
 - "The answer it gave" is reply.answer, or None if it gave none. "The lookups it asked for" is
   reply.lookups, a list. reply.calls is every call in the reply, the answer too; call.is_answer and
@@ -1017,7 +1017,7 @@ viewer: "Compare two runs", then the link "Step 1d: runs/part1/before with runs/
 page shows "Accuracy" (columns "A", "B", "B minus A"; A is the run before their instructions, B
 the run after) and "Claims that changed", where "Open A and B" puts both traces side by side. If it
 says "No claim changed. Every claim in both runs has the same verdict in A and B.", they open a claim in runs/part1/before and the
-same claim in runs/part1/after, which also shows lookups that changed where a verdict did not. If it says "A and B used the same version of the agent", the
+same claim in runs/part1/after, which also shows lookups that changed where a verdict did not. If it says "A and B used the same agent", the
 change to instructions.md was not in the second run. They must not change instructions.md while a
 run is going, because the agent reads it again for every claim. Once the run has ended they may change
 it, but the saved results do not update by themselves: to see the change, they ask you to run again
@@ -1025,8 +1025,8 @@ with `--fresh`, the command above. Then end with what comes next: in
 the results viewer they compare the two runs, then type their answer to this step's question in
 WRITEUP.md, in their editor. They do not need to reply here.
 
-If the output ends with a note that the saved results were made by an earlier version of the
-agent, nothing was run. Say in one sentence that the results shown come from their instructions
+If the output ends with a note that the saved results were made before the agent changed,
+nothing was run. Say in one sentence that the results shown come from their instructions
 as they were before their latest change, and ask whether they want to run again with `--fresh`.
 The choice is theirs. Never run the "before" folder again: it is the starting point they compare
 with.
@@ -1131,7 +1131,7 @@ still to do.
 If they ask you to start it instead, do it in the background, and say once that it will stop if
 this session is closed. Do not run it just to print the report: on a run that is not finished,
 that command carries on running, which takes a long time and costs money. If it stops with a
-message that saved results come from an earlier version of the agent, instructions.md, agent.py,
+message that saved results are from before the agent changed, instructions.md, agent.py,
 wiki.py or the loop in use has changed since the run began. Say that in one line, and let the
 student decide what to do. Never add `--fresh` for runs/part2, and never rename or delete the
 folder, unless the student asks for exactly that after you have told them it means the full run
@@ -1224,17 +1224,17 @@ slots = ["3a.*"]
 allow = []
 summary = "In this step you find out why the agent fails on your evaluation claims."
 checkpoints = [
-  { text = "You have labeled each of the eight failures in your table, with the entry of the trace that shows it and whether the dataset's label is right", task = "In the results viewer, read the trace of each of the first eight failures (Actions says how to find them), and in your editor label each one in the table under 3a, with the entry of the trace that shows it, and say whether the dataset's label is right." },
-  { text = "Claude has given its own labels, without seeing yours", task = "Ask Claude to label the same claims. It gives its labels without seeing yours." },
-  { text = "Claude's labels are in the last column of your table", task = "Put Claude's labels in the last column of your table: ask Claude to, or type them in your editor." },
+  { text = "You have given each of the eight failures in your table a kind of failure, with the entry of the trace that shows it and whether the dataset's label is right", task = "In the results viewer, read the trace of each of the first eight failures (Actions says how to find them), and in your editor give each one's kind of failure in the table under 3a, with the entry of the trace that shows it, and say whether the dataset's label is right." },
+  { text = "Claude has sorted the same claims, without seeing how you sorted them", task = "Ask Claude to sort the same claims. It does so without seeing how you sorted them." },
+  { text = "Claude's kinds of failure are in the last column of your table", task = "Put Claude's kinds of failure in the last column of your table: ask Claude to, or type them in your editor." },
   { text = "Your answers are in WRITEUP.md", slots = ["3a.*"] },
 ]
 brief = '''
-In this step, do not open WRITEUP.md until you have given your own labels in the chat. This
-overrides any general instruction to read WRITEUP.md at the start. The step compares the
+In this step, do not open WRITEUP.md until you have given your own kinds of failure in the chat.
+This overrides any general instruction to read WRITEUP.md at the start. The step compares the
 student's reading of the agent's failures with yours, and that comparison only means something
-if your labels are made without seeing theirs. Their labels are in WRITEUP.md, so you must not
-read it first.
+if you choose yours without seeing theirs. Their kinds of failure are in WRITEUP.md, so you must
+not read it first.
 
 A failure is one of the student's evaluation claims where the agent's verdict, in the full run
 from 1e (runs/part2), does not match the dataset's label, as in Part 2:
@@ -1262,40 +1262,40 @@ and its first few words.
 
 The order, which the step's instructions also give the student:
 
-1. The student reads the trace of each of the eight in the results viewer, gives each one label,
-   decides whether the dataset's label is right, and types their row into the table under 3a,
-   without telling you their labels. In your first reply, say that this step starts with them
-   labeling the eight failures in the table under 3a, in their editor, without telling you, and
-   that once their labels are typed they ask you for yours. If they start to tell you their
-   labels before you have given yours, say that their labels go in the table, in their editor,
-   and that you will give yours when they ask. While they work you may paste a trace or explain a
-   lookup, when asked. Until you give your own labels, never say which label a trace deserves or
-   whether the dataset's label is right. Quote each claim word for word, and do not break it into
+1. The student reads the trace of each of the eight in the results viewer, gives each one kind of
+   failure, decides whether the dataset's label is right, and types their row into the table under
+   3a, without telling you which kinds they chose. In your first reply, say that this step starts
+   with them sorting the eight failures in the table under 3a, in their editor, without telling
+   you, and that once their kinds of failure are typed they ask you for yours. If they start to
+   tell you theirs before you have given yours, say that their kinds of failure go in the table,
+   in their editor, and that you will give yours when they ask. While they work you may paste a
+   trace or explain a lookup, when asked. Until you give your own, never say which kind of failure
+   a trace shows or whether the dataset's label is right. Quote each claim word for word, and do not break it into
    parts.
-2. When they ask for your labels, read the eight traces as above and give one label per claim in the
-   chat, each with its row number, its first few words and the entry of the trace it is based on
-   (its number and a few words of what it shows). Base your labels on the traces alone, never on
-   what you remember about the claims. You may give the label *the dataset's label is wrong* when
+2. When they ask for yours, read the eight traces as above and give one kind of failure per claim
+   in the chat, each with its row number, its first few words and the entry of the trace it is based
+   on (its number and a few words of what it shows). Base them on the traces alone, never on
+   what you remember about the claims. You may give *the dataset's label is wrong* when
    the evidence the agent quoted from Wikipedia, as the trace shows it, settles the claim against
    the dataset's label; judge that from the trace alone, never from your own memory of the facts,
-   and name the entry it is based on, as for every other label. The column "Is the dataset's label
+   and name the entry it is based on, as for every other kind. The column "Is the dataset's label
    right?" is the student's alone, their judgment from the agent's quoted evidence and today's
    Wikipedia: do not fill it in, comment on it or grade it. Then tick checkpoint 2. Do not tick checkpoint 1 yet: you have not seen
-   their table. End with what comes next: they ask you to write your labels into the last column
-   of their table, or type them in themselves, in their editor.
-3. When they ask, read the table under 3a in WRITEUP.md. If every row has their label, their
-   entry and their yes, no or can't tell, tick checkpoint 1. Write each of your labels into the
-   "Claude's label" column of its row (that column is meant for your labels), then tick
-   checkpoint 3. They may type your labels in themselves instead; when they say they have, read
+   their table. End with what comes next: they ask you to write your kinds of failure into the last
+   column of their table, or type them in themselves, in their editor.
+3. When they ask, read the table under 3a in WRITEUP.md. If every row has their kind of failure,
+   their entry and their yes, no or can't tell, tick checkpoint 1. Write each of yours into the
+   last column of its row (that column is meant for them), then tick
+   checkpoint 3. They may type yours in themselves instead; when they say they have, read
    the table, and tick checkpoints 1 and 3 if every column is filled. If a row names a claim that
    is not one of the eight, or one of the eight has no row, say which, in one line.
 4. Then they type their answers to the two questions in WRITEUP.md, in their editor: where the
    two of you disagreed and who they think is right, and which kind of failure was most common.
-   Say so in one line once the labels are in the table. Where your label and theirs differ, never
-   say who is right, and do not argue for your labels. If asked why you chose one, quote the entry
+   Say so in one line once yours are in the table. Where your kind of failure and theirs differ,
+   never say who is right, and do not argue for yours. If asked why you chose one, quote the entry
    of the trace it is based on.
 
-The labels, word for word as the step's page gives them:
+The kinds of failure, word for word as the step's instructions give them:
 
 - *wrong page*: The agent never found the page that settles the claim.
 - *stopped too early*: The agent answered before checking every piece of the claim.
@@ -1305,7 +1305,7 @@ The labels, word for word as the step's page gives them:
 - *Wikipedia is missing or wrong*: The agent did what it should, and Wikipedia lacks the fact or has
   it wrong.
 - *the dataset's label is wrong*: The agent's verdict is right, and the dataset's label is not.
-- If none of these fits, give a label of your own. (That holds for your labels too.)
+- If none of these fits, name a kind of your own. (That holds for you too.)
 '''
 
 [[step]]
@@ -1407,12 +1407,12 @@ runs/part2 with runs/part3/after in the results viewer: "Compare two runs", then
 runs/part2 with runs/part3/after". The comparison is of the agent alone, since the run after the
 change has no baselines. Under "Claims that changed", the "Change" filter has "does not match in A,
 matches in B" and "matches in A, does not match in B", and "Open A and B" puts a claim's two traces
-side by side. If the output ends with a note that the saved results were made by an earlier version
-of the agent, nothing was run: say in one sentence that the results shown come from the agent as it
+side by side. If the output ends with a note that the saved results were made before the agent
+changed, nothing was run: say in one sentence that the results shown come from the agent as it
 was before their latest change, and ask whether they want to run again with `--fresh`. The choice
 is theirs. Never run runs/part2 again: it is what they compare with. They must not change
 instructions.md or my_loop.py while a run is going: the agent reads instructions.md again for every
-claim, and a changed loop makes the rest of the run a different version of the agent. After you
+claim, and a changed loop makes the rest of the run a different agent. After you
 paste the report, end with what comes next: in the results viewer they compare the two runs, then
 type their answers to the step's three questions in WRITEUP.md, in their editor. They do not need
 to reply here. The page shows comparing the two runs with no tick: never tick it or ask whether

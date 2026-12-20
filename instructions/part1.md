@@ -14,9 +14,10 @@ sends back what they return, and stops.
 
 **Words in this step:** A *tool* is one of the four things the agent can call: `search`, `read`,
 `wikidata` and `answer`. A *lookup* is a call to one of the first three. A *reply* is what the model sends
-back each time it is asked. A *result* is what the loop sends the model for one tool call. *The check*,
-`check_loop.py`, runs your loop in eleven made-up cases, with a stand-in for the model and for
-Wikipedia, at no cost. *The reference loop*, `reference_loop.py`, is a loop I wrote. The agent uses it
+back each time it is asked. A *result* is what the loop sends the model for one tool call. *The parts*,
+in `loop_parts.py`, are pieces of Python I wrote that do the loop's mechanical work, such as calling the
+model and making a lookup. *The check*, `check_loop.py`, runs your loop in eleven made-up cases, with a
+stand-in for the model and for Wikipedia, at no cost. *The reference loop*, `reference_loop.py`, is a loop I wrote. The agent uses it
 until your loop passes the check; do not open it before then.
 
 **Actions:**
@@ -34,8 +35,8 @@ each time it is asked, it sees only what it is sent. All it can do is reply. A r
 more lookups (`search`, `read`, `wikidata`), or give an `answer`. If it does neither, the parts in
 `loop_parts.py` remind the model to answer, so your loop does not have to.
 
-Your loop should repeatedly call the model with the message history so far, and ask for its next step.
-It should check whether the model has given an answer yet. If not, it should make the lookups that step
+Your loop should repeatedly call the model with the message history so far, and ask for its next reply.
+It should check whether the model has given an answer yet. If not, it should make the lookups that reply
 asks for, and add what they return to the history. It should also pay attention to whether the loop has
 reached its limit: a claim that runs out of lookups cannot be decided.
 
@@ -168,8 +169,8 @@ and whether it got there for a good reason.
 **Words in this step:** *Your development claims* are the 12 claims in `data/dev.jsonl`. *The number of
 articles* is how many Wikipedia articles a claim needs (2, 3 or 4). *The dataset's label* is HoVer's
 *supported* or *not supported*; a verdict of *refuted* or *doesn't say* counts as *not supported*. A
-*trace* is the agent's lookups for one claim, in order, with what each returned; an *entry* is one
-numbered line of it.
+*trace* is the agent's lookups and answers for one claim, in order, with what each lookup returned; an
+*entry* is one numbered line of it.
 
 **Actions:**
 
@@ -251,7 +252,7 @@ It ends with the same two tables as the run in 1c.
 
 **Troubleshooting:**
 
-- The comparison says "A and B used the same version of the agent". The second run did not have your
+- The comparison says "A and B used the same agent". The second run did not have your
   change: save `instructions.md`, then ask Claude to run the command again with `--fresh`.
 - You changed `instructions.md` after the run. A saved result is never checked again, so ask Claude to
   run the same command with `--fresh` at the end, which replaces this folder's saved results:
@@ -298,7 +299,7 @@ and is saved in `runs/part2`. You read the tables in 2a.
 
 - The run stops (you closed the tab, your laptop slept, or Wikipedia refused requests for too long). Run
   the same command again; it keeps every claim it already finished.
-- It stops and says the saved results came from an earlier version of your agent. You changed
+- It stops and says the saved results are from before your agent changed. You changed
   `instructions.md` after the run started: put it back and run the command again.
 
 **Hint:** The page ticks 1e once the run has started; once the run has ended, this is a good place to

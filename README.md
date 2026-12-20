@@ -35,8 +35,8 @@ HoVer gives each claim a label, *supported* or *not supported*, and this homewor
 the right answer. *Accuracy* is the share of claims where a verdict matches the label.
 
 In Part 1 you design the loop around the model, the program that makes it an agent. Your loop should
-repeatedly call the model with the message history so far, and ask for its next step. It should check
-whether the model has given an answer yet. If not, it should make the lookups that step asks for, and add
+repeatedly call the model with the message history so far, and ask for its next reply. It should check
+whether the model has given an answer yet. If not, it should make the lookups that reply asks for, and add
 what they return to the history. It should also pay attention to whether the loop has reached its limit:
 a claim that runs out of lookups cannot be decided.
 
@@ -89,7 +89,7 @@ If you are curious, here are more details.
   your editor.
 - The homework page lists every step, 0a to 3c, and ticks each one when it is done. Part 3 is extra
   credit. For each step it shows a short summary and its tasks. Below the tasks, the step's instructions,
-  from the pages in `instructions/`, open with a click, part by part: Words in this step, Actions,
+  from the files in `instructions/`, open with a click, section by section: Words in this step, Actions,
   Interpreting output, Write-up, Troubleshooting and Hint (and in 1a, Background and Writing your
   outline). The tasks are the short list of what has to get done. Actions says how to do it, in more
   detail.
@@ -149,8 +149,8 @@ credit, takes about 2 hours more, and its run about 6 minutes.
 - A **tool** is one of the four things the agent can call: `search`, `read`, `wikidata` and `answer`. A
   **lookup** is a call to one of the first three. The agent's limit is 12 lookups for one claim. A claim
   that reaches the limit without an answer gets no verdict, which counts as wrong.
-- A **trace** is the agent's lookups for one claim, in order, with what each returned. An **entry** is
-  one numbered line of a trace, a lookup or an answer.
+- A **trace** is the agent's lookups and answers for one claim, in order, with what each lookup returned.
+  An **entry** is one numbered line of a trace, a lookup or an answer.
 - **The model** is Claude Haiku, the small LLM that the agent and both baselines call. **Claude** is your
   Claude Code session, your tutor; it is not the model.
 - A **baseline** is a simpler method the agent is compared with: **the no-tools baseline** (the model
@@ -158,11 +158,11 @@ credit, takes about 2 hours more, and its run about 6 minutes.
   agent, they are **the three versions**.
 - **HoVer** is the public dataset the claims come from. **The dataset's label** is HoVer's *supported* or
   *not supported*; a verdict of *refuted* or *doesn't say* counts as *not supported*. **The number of
-  articles** is how many Wikipedia articles a claim needs (2, 3 or 4).
+  articles** is how many Wikipedia articles a claim needs (2, 3 or 4); an article is a Wikipedia page.
 - **Your claims** are the homework's claims, the same for every student: 12 **development claims** in
   `data/dev.jsonl` for trying things out in Part 1, and 100 **evaluation claims** in `data/eval.jsonl` for
   the full run and Parts 2 and 3.
-- A **run** is one use of `evaluate.py`, saved in a folder under `runs/`.
+- A **run** is one use of `check.py` or `evaluate.py`. Its results are saved under `runs/`.
 - **The homework page** is the web app that `uv run python -m workbench` starts on your laptop. It lists
   the steps, shows each step's instructions, and ticks a step when it is done. **The results viewer**,
   under **Results** at the top of the homework page, is where you read your runs.
@@ -247,11 +247,11 @@ Any of these earns extra credit, and you may do more than one.
 
 **Why the agent fails, and one change.** Part 3 is extra credit: you sort the agent's failures on your
 claims, make one change aimed at the most common one, and write up what you found. Its steps are on the
-homework page, and its instructions are on [Part 3's page](instructions/part3.md).
+homework page, and their instructions are in [instructions/part3.md](instructions/part3.md).
 
 **Find where Wikipedia has changed.** Find claims where the agent's quoted evidence supports its verdict
 and today's Wikipedia disagrees with the dataset's label, which was made from the Wikipedia of 2017. The
-instructions are at the end of [Part 2's page](instructions/part2.md), under "Extra credit: find where
+instructions are at the end of [instructions/part2.md](instructions/part2.md), under "Extra credit: find where
 Wikipedia has changed". Do it any time after Part 2.
 
 **Give the agent a fifth tool.** Give the agent a fifth tool that reads one other well-known public site,

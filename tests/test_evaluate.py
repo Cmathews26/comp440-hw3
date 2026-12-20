@@ -103,7 +103,7 @@ def test_saved_results_from_an_earlier_agent_are_pointed_out(monkeypatch, tmp_pa
     monkeypatch.setitem(evaluate.METHODS, "agent", always_supported)
     monkeypatch.setattr(evaluate, "agent_version", lambda: "v1")
     _, out_dir = run_main(monkeypatch, tmp_path)
-    assert "earlier version" not in capsys.readouterr().out
+    assert "before your agent changed" not in capsys.readouterr().out
 
     # The student changes instructions.md and runs the same command: nothing runs,
     # and the program says the saved results are from the earlier agent.
@@ -112,7 +112,7 @@ def test_saved_results_from_an_earlier_agent_are_pointed_out(monkeypatch, tmp_pa
                         lambda claim: pytest.fail("ran again without --fresh"))
     evaluate.main()
     printed = capsys.readouterr().out
-    assert "earlier version of your agent" in printed and "--fresh" in printed
+    assert "before your agent changed" in printed and "--fresh" in printed
 
     # With --fresh every claim runs again with the agent as it is now.
     monkeypatch.setitem(evaluate.METHODS, "agent", always_supported)
@@ -120,7 +120,7 @@ def test_saved_results_from_an_earlier_agent_are_pointed_out(monkeypatch, tmp_pa
     evaluate.main()
     printed = capsys.readouterr().out
     assert "agent: 0 already done, running 12" in printed
-    assert "earlier version" not in printed
+    assert "before your agent changed" not in printed
     rows = [json.loads(line) for line in (out_dir / "agent.jsonl").read_text().splitlines()]
     assert len(rows) == 12 and {row["agent_version"] for row in rows} == {"v2"}
     assert (out_dir / "report.txt").exists()
@@ -141,7 +141,7 @@ def test_old_and_new_results_are_not_mixed(monkeypatch, tmp_path, capsys):
                         lambda claim: pytest.fail("mixed old and new results"))
     with pytest.raises(SystemExit) as stopped:
         evaluate.main()
-    assert "earlier version of your agent" in str(stopped.value)
+    assert "before your agent changed" in str(stopped.value)
     assert "--fresh" in str(stopped.value)
     assert len((out_dir / "agent.jsonl").read_text().splitlines()) == 10
 
@@ -237,7 +237,7 @@ def as_before(monkeypatch, tmp_path, capsys, finished):
         with pytest.raises(SystemExit) as stopped:
             full_run(monkeypatch, tmp_path, never)
         said = str(stopped.value)
-        assert said.startswith("Stopped: ") and "earlier version of your agent" in said
+        assert said.startswith("Stopped: ") and "before your agent changed" in said
         printed = capsys.readouterr().out
     assert "Carrying on" not in printed
 
@@ -251,7 +251,7 @@ def test_a_finished_run_after_an_update_prints_its_tables_and_no_note(monkeypatc
     full_run(monkeypatch, tmp_path, never)
     printed = capsys.readouterr().out
     assert "Share of claims where the verdict matched the label" in printed
-    assert "earlier version" not in printed and "Carrying on" not in printed
+    assert "before your agent changed" not in printed and "Carrying on" not in printed
 
 
 def test_a_run_stopped_at_40_carries_on_after_an_update(monkeypatch, tmp_path, capsys):
@@ -270,10 +270,10 @@ def test_a_run_stopped_at_40_carries_on_after_an_update(monkeypatch, tmp_path, c
             "which did not change how your agent works.\n") in printed
     assert "agent: 40 already done, running 60" in printed
     assert sorted(ran) == sorted(item["claim"] for item in HUNDRED[40:])     # nothing run again
-    assert (out / "report.txt").exists() and "earlier version" not in printed
+    assert (out / "report.txt").exists() and "before your agent changed" not in printed
     full_run(monkeypatch, tmp_path, never)                                  # finished now: no line, no note
     printed = capsys.readouterr().out
-    assert "Carrying on" not in printed and "earlier version" not in printed
+    assert "Carrying on" not in printed and "before your agent changed" not in printed
 
 
 def test_a_run_that_stops_again_after_an_update_says_how_many_came_before_it(monkeypatch, tmp_path, capsys):
@@ -375,7 +375,7 @@ def test_a_run_with_a_failed_claim_has_no_report(monkeypatch, tmp_path, capsys):
     (out_dir / "report.txt").write_text("left over from an earlier run\n")
     monkeypatch.setitem(evaluate.METHODS, "agent", one_fails)
     run_main(monkeypatch, tmp_path)
-    assert "run the same command again" in capsys.readouterr().out
+    assert "Run the same command again" in capsys.readouterr().out
     assert not (out_dir / "report.txt").exists()
     assert len((out_dir / "agent.jsonl").read_text().splitlines()) == 11
 
@@ -394,7 +394,7 @@ def test_runs_with_no_verdict_finish_the_run_and_the_line_says_where_the_viewer_
     monkeypatch.setitem(evaluate.METHODS, "agent", two_without)
     _, out_dir = run_main(monkeypatch, tmp_path)
     printed = capsys.readouterr().out
-    line = ("2 runs gave no verdict (for example a refusal, or out of lookups). They count as wrong. "
+    line = ("Results with no verdict: 2 (for example a refusal, or out of lookups). They count as wrong. "
             "The results viewer lists them on this run's page, under "
             "\"Claims with no verdict, or that stopped with an error\".")
     assert line in printed

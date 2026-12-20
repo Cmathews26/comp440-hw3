@@ -24,7 +24,7 @@ For extra credit, in Part 3, you find out why the agent fails on your claims, ma
 
 There is nothing to write for this step except your name, after `Name:` at the top of this file.
 
-## 0b. Ask the model to assess a claim without tools
+## 0b. Ask the model to check a claim without tools
 
 What verdict did the model give (*supported*, *refuted* or *doesn't say*), and what reason did it give? Quote the lines of the output that show them.
 
@@ -58,7 +58,7 @@ Describe Wikidata briefly. Why may it be important to this task?
 
 ## 1a. Design the loop
 
-Your loop should repeatedly call the model with the message history so far, and ask for its next step. It should check whether the model has given an answer yet. If not, it should make the lookups that step asks for, and add what they return to the history. It should also pay attention to whether the loop has reached its limit: a claim that runs out of lookups cannot be decided. One limit is set for you: 12 lookups for a claim.
+Your loop should repeatedly call the model with the message history so far, and ask for its next reply. It should check whether the model has given an answer yet. If not, it should make the lookups that reply asks for, and add what they return to the history. It should also pay attention to whether the loop has reached its limit: a claim that runs out of lookups cannot be decided. One limit is set for you: 12 lookups for a claim.
 
 The Background and an example outline are under 1a on the homework page, and in [instructions/part1.md](instructions/part1.md#1a-design-the-loop).
 
@@ -170,7 +170,7 @@ Is accuracy alone a good measure of this agent? Why or why not?
 
 Fill in one row for each of the first eight failures in your full run. They are rows 1 to 8 of the claims table for runs/part2 when "Result" in "The agent" box is set to "does not match the dataset's label (any reason)". If you have fewer than eight, fill a row for each and delete the rest.
 
-| Row | Claim (first few words) | Your label | The entry of the trace that shows it | Is the dataset's label right? (yes, no or can't tell) | Claude's label |
+| Row | Claim (first few words) | Kind of failure (yours) | The entry of the trace that shows it | Is the dataset's label right? (yes, no or can't tell) | Kind of failure (Claude's) |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |

@@ -209,7 +209,7 @@ shows in its header as "about 25 minutes". A `files` entry is only ever checked 
 `files = [".env"]` is safe; the page never opens, shows or links to a `never_read` file. Then `[[part]]` tables (`number`, `title`,
 `due`, and `extra_credit = true` for a part that isn't required) and `[[step]]` tables. A step's
 id is its name on the page (`"0b"`); its section in `WRITEUP.md` starts with that name
-(`## 0b. Ask the model to assess a claim without tools`), and `slots = ["0b.*"]` takes every
+(`## 0b. Ask the model to check a claim without tools`), and `slots = ["0b.*"]` takes every
 question, table and pasted block in that section. A key the page doesn't know is ignored, with a
 note in the terminal.
 

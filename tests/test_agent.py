@@ -338,7 +338,7 @@ def test_evaluate_counts_the_hard_stop_as_no_verdict(monkeypatch, tmp_path, caps
     monkeypatch.setattr(sys, "argv", ["evaluate.py", str(claims), "--methods", "agent",
                                       "--out", str(tmp_path / "run")])
     evaluate.main()
-    assert "1 runs gave no verdict (for example a refusal, or out of lookups)." in capsys.readouterr().out
+    assert "Results with no verdict: 1 (for example a refusal, or out of lookups)." in capsys.readouterr().out
     row = json.loads((tmp_path / "run" / "agent.jsonl").read_text())
     assert row["verdict"] is None and row["explanation"] == agent.TOO_MANY_ASKS.format(n=46)
 
@@ -467,7 +467,7 @@ def test_a_claim_that_fails_is_not_saved_and_runs_again(monkeypatch, tmp_path, c
     assert result["verdict"] is None and not result["correct"]
     assert (tmp_path / "agent.jsonl").read_text() == ""
     evaluate.report([item], {"agent": [result]})
-    assert "run the same command again" in capsys.readouterr().out
+    assert "Run the same command again" in capsys.readouterr().out
 
     answer = {"verdict": "doesn't say", "evidence": [], "explanation": "x"}
     monkeypatch.setitem(evaluate.METHODS, "agent", lambda claim: reference_loop.run_agent(

@@ -39,11 +39,12 @@ are both fine in your answers.
 
 **Troubleshooting:**
 
-- The run stopped early, or its tables end with a line saying some runs stopped with an error. Run
+- The run stopped early, or its tables end with a line that starts "Results not saved because of an
+  error". Run
   `uv run python evaluate.py data/eval.jsonl --out runs/part2` again. It keeps every claim it already
   finished.
-- The tables end with "N runs gave no verdict". That is not an error: the run is finished, and those
-  claims count as wrong.
+- The tables end with a line that starts "Results with no verdict". That is not an error: the run is
+  finished, and those claims count as wrong.
 
 ## 2b. Check the evidence yourself
 
