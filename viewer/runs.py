@@ -62,7 +62,7 @@ class Rules:
         if mod is not None:
             try:
                 return bool(mod.is_correct(item, verdict))
-            except Exception:  # noqa: BLE001  a student's change to evaluate.py; fall back
+            except Exception:  # a student's change to evaluate.py; fall back
                 pass
         return _is_correct(item, verdict)
 
@@ -71,7 +71,7 @@ class Rules:
         if mod is not None:
             try:
                 return mod.group_of(item)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
         return _group_of(item)
 
@@ -83,7 +83,7 @@ class Rules:
         if mod is not None:
             try:
                 return bool(mod.agent.counts_tokens(path))
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
         return _counts_tokens(path)
 
@@ -91,7 +91,7 @@ class Rules:
         mod = self.get()
         try:
             return int(mod.agent.MAX_STEPS)
-        except Exception:  # noqa: BLE001
+        except Exception:
             return DEFAULT_MAX_STEPS
 
     def report_text(self, items, results_by_method):
@@ -103,7 +103,7 @@ class Rules:
         try:
             with contextlib.redirect_stdout(out):
                 mod.report(items, results_by_method)
-        except Exception:  # noqa: BLE001
+        except Exception:
             return None
         return out.getvalue().strip("\n")
 
@@ -117,7 +117,7 @@ def _import_evaluate():
         sys.path.insert(0, root)
     try:
         import dotenv
-    except Exception:  # noqa: BLE001
+    except Exception:
         dotenv = None
     real = dotenv.load_dotenv if dotenv else None
     try:
@@ -125,7 +125,7 @@ def _import_evaluate():
             dotenv.load_dotenv = lambda *args, **kwargs: False
         import evaluate
         return evaluate, None
-    except BaseException as error:  # noqa: BLE001  a syntax error in agent.py, a missing package
+    except BaseException as error:  # a syntax error in agent.py, a missing package
         return None, f"{type(error).__name__}: {error}"
     finally:
         if dotenv:
@@ -548,7 +548,7 @@ class Run:
                 elif "label" in item and "source" in item and not row["failed"]:
                     try:
                         now = RULES.is_correct(item, row["verdict"])
-                    except Exception:  # noqa: BLE001
+                    except Exception:
                         now = row["correct"]
                     if now != row["correct"]:
                         self.relabelled[(m, i)] = True

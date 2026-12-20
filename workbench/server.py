@@ -177,7 +177,7 @@ class App:
             self.stamp = stamp
             try:
                 a = stepmod.load(self.steps_file)
-            except Exception as err:  # noqa: BLE001
+            except Exception as err:
                 self.notice("steps", f"steps.toml has a mistake, so the page still shows the steps from "
                             f"before ({err}). If you didn't change it, {HELP}.")
                 return
@@ -279,7 +279,7 @@ class App:
         while True:
             try:
                 self.tick()
-            except Exception as err:  # noqa: BLE001
+            except Exception as err:
                 traceback.print_exc()
                 self.notice("save", f"Something went wrong while saving your work ({err}). Your files are "
                             f"untouched. If this keeps happening, {HELP}.")
@@ -322,12 +322,12 @@ class App:
             ids = {s.id: sid for s in self.a.steps if (sid := self.hub.known_id(s.id))}
             try:
                 transcript.write(self.repo, self.a, ids, self.hub.worked_in(), self.hub.homes())
-            except Exception as err:  # noqa: BLE001  never let the record stop the commit
+            except Exception as err:  # never let the record stop the commit
                 traceback.print_exc()
                 say(f"Couldn't write {transcript.NAME}: {err}")
             try:
                 self.hub.save_records(self.repo / "record")
-            except Exception as err:  # noqa: BLE001
+            except Exception as err:
                 traceback.print_exc()
                 say(f"Couldn't write record/: {err}")
             self.git("add", "-A", timeout=300)          # everything that isn't git-ignored
@@ -480,7 +480,7 @@ class App:
         while True:
             try:
                 self.check_updates()
-            except Exception:  # noqa: BLE001  checking for updates is never worth a message
+            except Exception:  # checking for updates is never worth a message
                 traceback.print_exc()
             time.sleep(60)
 
@@ -585,7 +585,7 @@ def handler(app: App):
                 return False
             try:
                 code, ctype, body, headers = app.results(method, u.path[len("/results"):], parse_qs(u.query))
-            except Exception as err:  # noqa: BLE001
+            except Exception as err:
                 traceback.print_exc()
                 code, ctype, body, headers = (500, "text/plain; charset=utf-8",
                                               f"The results viewer ran into a problem: {err}".encode(), {})
@@ -602,7 +602,7 @@ def handler(app: App):
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0)) if method == "POST" else b""
             try:
                 code, ctype, data = app.claims(method, u.path[len("/claims"):], parse_qs(u.query), body)
-            except Exception as err:  # noqa: BLE001
+            except Exception as err:
                 traceback.print_exc()
                 code, ctype, data = (500, "text/plain; charset=utf-8",
                                      f"The claim finder ran into a problem: {err}".encode())
@@ -721,7 +721,7 @@ def running_already(repo: Path) -> str | None:
         with opener.open(f"http://127.0.0.1:{port}/api/ping", timeout=2) as r:
             if json.loads(r.read()).get("repo") == str(repo):
                 return f"http://localhost:{port}"
-    except Exception:  # noqa: BLE001  nothing answers: start a new one
+    except Exception:  # nothing answers: start a new one
         pass
     return None
 

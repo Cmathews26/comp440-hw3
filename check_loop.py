@@ -293,7 +293,7 @@ def in_thread(work, loop_file, seconds=TIME_LIMIT):
         sys.settrace(stop_at(time.monotonic() + seconds, loop_file))
         try:
             box["value"] = work()
-        except BaseException as error:  # noqa: BLE001  whatever the loop raised, report it
+        except BaseException as error:  # whatever the loop raised, report it
             box["error"] = error
         finally:
             sys.settrace(None)
@@ -1077,7 +1077,7 @@ def examine(path=None):
             found.append((None, ""))
         except NotYet as not_yet:
             found.append((str(not_yet), not_yet.run.printed))
-        except Exception as error:  # noqa: BLE001  something the loop made that cannot be read
+        except Exception as error:  # something the loop made that cannot be read
             found.append((f"the check could not read what your loop did ({described(error)})",
                           ""))
     return found

@@ -94,9 +94,9 @@ def versions_before_updates():
                 break       # the student changed one of the agent's files after this merge
             now = [git("show", f"{merge}^1:{name}") for name in names]
             files = dict(zip(names, now))
-            found.add(fingerprint(files.__getitem__))
+            found.add(fingerprint(files.get))
         return found
-    except Exception:  # noqa: BLE001  whatever went wrong, behave as before
+    except Exception:  # whatever went wrong, behave as before
         return set()
 
 
@@ -155,7 +155,7 @@ def run_one(method, item):
     start = time.time()
     try:
         result = METHODS[method](item["claim"])
-    except Exception as error:  # noqa: BLE001  a failed claim shouldn't stop the whole run
+    except Exception as error:  # a failed claim shouldn't stop the whole run
         print(f"{method}: {item['id']} failed and was not saved: {error}")
         result = {"verdict": None, "evidence": [], "explanation": f"error: {error}",
                   "error": True, "trace": [], "steps": 0}

@@ -32,7 +32,7 @@ def wikipedia_problem():
     wiki._warned = True  # the WIKIPEDIA_CONTACT line above already says whether the email is filled in
     try:
         wiki.search("Macalester College")
-    except Exception as error:  # noqa: BLE001  any failure is reported the same way
+    except Exception as error:  # any failure is reported the same way
         return f"{type(error).__name__}: {error}"
     return None
 
@@ -47,7 +47,7 @@ def key_problem():
     except anthropic.AuthenticationError:
         return ("the Claude API did not accept the key. Check that you pasted the whole key "
                 "after ANTHROPIC_API_KEY= in .env, with no spaces or quote marks.")
-    except Exception as error:  # noqa: BLE001  any other failure is reported as it is
+    except Exception as error:  # any other failure is reported as it is
         return f"{type(error).__name__}: {error}"
     return None
 

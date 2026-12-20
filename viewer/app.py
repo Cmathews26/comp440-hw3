@@ -112,7 +112,7 @@ def handle(method: str, path: str, query: dict, repo, _raise: bool = False) -> t
         return 400, HTML, shell("Not inside runs/", "<h1>Not inside runs/</h1><p>The results "
                                 "viewer only opens files and folders inside <code>runs/</code>.</p>"
                                 f"<p>{a(link('/'), 'See all your runs')}</p>").encode()
-    except Exception as error:  # noqa: BLE001  show something readable, and log the rest
+    except Exception as error:  # show something readable, and log the rest
         traceback.print_exc(file=sys.stderr)
         return 500, HTML, shell("Something went wrong", "<h1>Something went wrong</h1>"
                                 "<p>The results viewer could not show this page: "
