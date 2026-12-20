@@ -98,7 +98,7 @@ These are the homework's learning goals, as the student reads them. In this home
 
 1. Understand what makes a program an *agent*. You will study a language model that picks the
    next Wikipedia search query, reads the page that comes back, and decides when to stop.
-2. Gain hands-on experience with the loop around the model by writing it yourself: its tools, its
+2. Gain hands-on experience with the loop around the model by designing it yourself: its tools, its
    instructions, and its limit of 12 lookups.
 3. Compare the agent with two simpler methods on your claims, and measure how effective each one is.
 4. Check the agent's evidence yourself, and decide whether accuracy alone is a fair measure of it.
@@ -292,7 +292,7 @@ start one anyway, do it in the background, and say once that it will stop if thi
   you repeat something from them, say "the instructor", never "I".
 - The first time you use a term the homework has not defined, explain it in a clause.
 - Use the homework's words:
-  - a claim (one sentence that is either true or false); a verdict, always *supported*, *refuted*
+  - a claim (a short statement that is either true or false); a verdict, always *supported*, *refuted*
     or *doesn't say*; the evidence (the sentences quoted from Wikipedia that a verdict is based on);
   - the dataset, HoVer, and the dataset's label, *supported* or *not supported*, where *refuted*
     and *doesn't say* both count as *not supported*; the number of articles a claim needs (2, 3 or
@@ -478,7 +478,7 @@ claim = true
 slots = ["0c.*"]
 files = ["runs/part0/one-search-*.json"]
 allow = ["Bash(uv run python check.py:*)"]
-summary = "In this step you find out whether including information captured from one Wikipedia search improves your claim assessor."
+summary = "In this step you find out whether one Wikipedia search helps the model check the claim."
 checkpoints = [
   { text = "The one-search baseline's answer is saved in runs/part0/", task = "Ask Claude to run the one-search baseline on the claim. Its answer is saved in runs/part0/.", files = ["runs/part0/one-search-*.json"] },
   { text = "Your answers are in WRITEUP.md", slots = ["0c.*"] },
@@ -808,8 +808,8 @@ go through the first NOT YET line with them. If they are still stuck after that,
 YET line in #comp440-f26 on Slack.
 
 The two other questions in WRITEUP.md ask for each thing their loop remembers from one turn to the
-next and what would go wrong without it, and for one difference in implementation from
-reference_loop.py and its effect on the agent's behavior. Both are theirs: do not say what their
+next and what would go wrong without it, and for one difference in the code from
+reference_loop.py and how it changes what the agent does. Both are theirs: do not say what their
 loop remembers or what would go wrong without it, and do not confirm, correct or supply a claim they
 want to make in either answer.
 '''
@@ -1049,7 +1049,7 @@ minutes = 20
 slots = ["1e.*"]
 files = ["runs/part2/no-tools.jsonl"]
 allow = ["Bash(uv run python evaluate.py:*)"]
-run_yourself = { command = "uv run python evaluate.py data/eval.jsonl --out runs/part2", note = "About 10 minutes and about 28 cents on your key. Leave that tab open and your laptop awake until it ends with two tables. Fill in your predictions while it runs, and don't look at its results before they are saved." }
+run_yourself = { command = "uv run python evaluate.py data/eval.jsonl --out runs/part2", note = "About 10 minutes and about 28 cents on your key. Leave that tab open and your laptop awake until it ends with two tables. Fill in your predictions while it runs, and don't look at its results before your predictions are saved." }
 # Show no link to the results while the run goes: predictions come first.
 hide_results = true
 summary = "In this step you start the run on your 100 evaluation claims, and predict its results while it runs."
@@ -1319,7 +1319,7 @@ slots = ["3b.*"]
 files = ["runs/part3/after/report.txt"]
 allow = ["Bash(uv run python evaluate.py:*)", "Bash(uv run python check.py:*)", "Bash(uv run python check_loop.py)", "Edit(instructions.md)", "Edit(my_loop.py)"]
 run_yourself = { command = "uv run python evaluate.py data/eval.jsonl --methods agent --out runs/part3/after", note = "About 6 minutes and about 21 cents on your key. Start it only after you have made your change. Leave that tab open, your laptop awake and your change alone until it ends with two tables." }
-summary = "In this step you make one change aimed at your most common failure. You find out whether it fixes that failure on your evaluation claims. First, you make your loop count tokens, so that you see what the run costs."
+summary = "In this step you first make your loop count tokens, so that you see what a run costs. Then you make one change aimed at your most common failure, and find out whether it fixes that failure on your evaluation claims."
 checkpoints = [
   { text = "Your loop counts tokens, and the check passes it", task = "Make your loop count tokens: add it to your outline and ask Claude to translate it again (or add it to Python you wrote yourself), then ask Claude to run the check until the line \"Count the tokens (extra credit)\" says ok." },
   { text = "You have made one change", task = "Make one change, in your editor or by asking Claude." },

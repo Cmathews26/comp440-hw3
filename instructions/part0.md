@@ -1,9 +1,9 @@
 # COMP 440 HW3 Part 0: Set up and check one claim
 
-In this part you get your copy of the homework running. Then you check one claim by feeding it to an
-LLM, using a Wikipedia search, and using the agent. It should take about an hour.
+In this part you get your copy of the homework running. Then you check one claim three ways: with the
+model alone, with one Wikipedia search, and with the agent. It should take about an hour.
 
-Back to the [assignment page](../README.md).
+Back to the [README](../README.md).
 
 ## 0a. Get your copy running
 
@@ -39,7 +39,7 @@ line says what to fix. The check never prints your key or email, and costs a sma
 
 **Troubleshooting:**
 
-- Claude says the model in the command is not available. Delete `--model claude-opus-5-5 --effort medium`
+- Claude says the model named in the command is not available. Delete `--model claude-opus-5-5 --effort medium`
   from the command, and run the rest of it. Do the same with the command of every later step.
 - The check still says `NOT READY` after you fixed `.env`. Check that you saved the file; if so, post the
   `NOT READY` line in `#comp440-f26` on Slack.
@@ -91,16 +91,14 @@ comes right after `ANTHROPIC_API_KEY=` in `.env`. Never paste the key into the c
 
 ## 0c. Give it one search
 
-In this step you find out whether including information captured from one Wikipedia search improves your
-claim assessor.
+In this step you find out whether one Wikipedia search helps the model check the claim.
 
 The claim you check in Part 0:
 
 > The composer of "Persian Surgery Dervishes" was born on June 24, 1935.
 
 **Words in this step:** In *the one-search baseline*, the model writes one Wikipedia search, the program
-reads the opening paragraphs of the top page found, and the model answers from that page alone. A *claim
-assessor* is a program that gives a verdict on a claim; here, the model with one search.
+reads the opening paragraphs of the top page found, and the model answers from that page alone.
 
 **Actions:**
 
@@ -121,7 +119,7 @@ only on the page in line 2. The result is saved as `runs/part0/one-search-<numbe
 **Write-up:** Answer these questions in `WRITEUP.md`, under 0c:
 
 - Which Wikipedia page did it read? Quote the line of the output that shows it.
-- Did that page settle the claim correctly? If not, why do you think the search led there?
+- Did that page have what is needed to check the claim? If not, why do you think the search led there?
 
 **Troubleshooting:**
 

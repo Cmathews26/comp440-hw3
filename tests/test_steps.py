@@ -70,8 +70,7 @@ SUMMARIES = {
     "0b": "In this step you find out how well the model checks a single claim about Persian Surgery "
           "Dervishes from memory alone, with no lookups. This is the no-tools baseline, the simplest of "
           "the three versions (no tools, one search, the agent).",
-    "0c": "In this step you find out whether including information captured from one Wikipedia search "
-          "improves your claim assessor.",
+    "0c": "In this step you find out whether one Wikipedia search helps the model check the claim.",
     "0d": "In this step you find out how the agent gets from the claim to a verdict when it chooses its "
           "own lookups.",
     "1a": "In this step you design the agent's loop. You write an outline of its logic in plain words, and "
@@ -86,9 +85,9 @@ SUMMARIES = {
           "on your 100 evaluation claims. You compare those numbers with your predictions from 1e.",
     "2b": "In this step you find out whether the agent's quoted evidence really supports its verdicts.",
     "3a": "In this step you find out why the agent fails on your evaluation claims.",
-    "3b": "In this step you make one change aimed at your most common failure. You find out whether it "
-          "fixes that failure on your evaluation claims. First, you make your loop count tokens, so that you "
-          "see what the run costs.",
+    "3b": "In this step you first make your loop count tokens, so that you see what a run costs. Then you "
+          "make one change aimed at your most common failure, and find out whether it fixes that failure on "
+          "your evaluation claims.",
     "3c": "In this step you say what you learned, in your own words.",
 }
 
@@ -156,7 +155,7 @@ NO_PLACE = {("1b", 2)}
 RUN_NOTES = {
     "1e": "About 10 minutes and about 28 cents on your key. Leave that tab open and your laptop awake "
           "until it ends with two tables. Fill in your predictions while it runs, and don't look at its "
-          "results before they are saved.",
+          "results before your predictions are saved.",
     "3b": "About 6 minutes and about 21 cents on your key. Start it only after you have made your "
           "change. Leave that tab open, your laptop awake and your change alone until it ends with two "
           "tables.",
@@ -167,7 +166,7 @@ RUN_NOTES = {
 GOALS = [
     "Understand what makes a program an *agent*. You will study a language model that picks the next "
     "Wikipedia search query, reads the page that comes back, and decides when to stop.",
-    "Gain hands-on experience with the loop around the model by writing it yourself: its tools, its "
+    "Gain hands-on experience with the loop around the model by designing it yourself: its tools, its "
     "instructions, and its limit of 12 lookups.",
     "Compare the agent with two simpler methods on your claims, and measure how effective each one is.",
     "Check the agent's evidence yourself, and decide whether accuracy alone is a fair measure of it.",
@@ -311,9 +310,10 @@ def test_3b_offers_a_change_to_the_loop(a):
     as changes (the third, the reminder, the parts already make), and the brief lets Claude translate
     such a change, by 1a's rules, without proposing it."""
     page = flat((REPO / "instructions" / "part3.md").read_text(encoding="utf-8"))
-    assert ("It can also be to your loop, through your outline: for example, send back an answer whose quotes "
-            "are not word for word in what the agent read (`talk.problem_with` in `loop_parts.py` checks them), "
-            "or warn the model before it runs out of lookups.") in page
+    assert ("It can also be to your loop, through your outline: for example, refuse an answer whose quotes "
+            "are not word for word in what the agent read, and ask the model to answer again "
+            "(`talk.problem_with` in `loop_parts.py` checks the quotes), or warn the model before it runs "
+            "out of lookups.") in page
     assert "Apart from the token count, leave your outline and your loop" not in page
     brief = flat(a.step("3b").brief)
     for must in ("The page also offers a change to the loop, through the outline",
@@ -362,8 +362,8 @@ def test_3b_starts_with_token_counting(a):
                  "Your loop must still pass the check after any change",
                  'The line "Count the tokens (extra credit)", printed after the five rules, must say `ok`',
                  "It should take about 2 hours.",
-                 'The agent\'s cost per claim is under "Cost" for `runs/part3/after` in the results viewer, and '
-                 'the one-search baseline\'s is under "Cost" for `runs/part2`.'):
+                 'The agent\'s cost per claim is under "Cost" for `runs/part3/after` in the results viewer.',
+                 'The one-search baseline\'s cost is under "Cost" for `runs/part2`.'):
         assert must in page, must
     # The 3c question is word for word as it was.
     assert ("What does the agent's loop add over one search, what does it cost, and when would you not use an "

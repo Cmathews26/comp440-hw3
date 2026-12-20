@@ -4,7 +4,7 @@ In this part you build and study the agent. You design its loop, check one claim
 on your 12 development claims, write its instructions, and then start the full run on your 100
 evaluation claims. It should take a little under 3 hours.
 
-Back to the [assignment page](../README.md).
+Back to the [README](../README.md).
 
 ## 1a. Design the loop
 
@@ -16,12 +16,12 @@ sends back what they return, and stops.
 `wikidata` and `answer`. A *lookup* is a call to one of the first three. A *reply* is what the model sends
 back each time it is asked. A *result* is what the loop sends the model for one tool call. *The check*,
 `check_loop.py`, runs your loop in eleven made-up cases, with a stand-in for the model and for
-Wikipedia, at no cost. *The reference loop*, `reference_loop.py`, is a loop I wrote that the agent uses
-only in Part 0; do not open it before your loop passes the check.
+Wikipedia, at no cost. *The reference loop*, `reference_loop.py`, is a loop I wrote. The agent uses it
+until your loop passes the check; do not open it before then.
 
 **Actions:**
 
-1. Read the Background. It does not say how to arrange the loop: that is your job.
+1. Read the Background.
 2. In your editor, write your outline in the block under 1a in `WRITEUP.md`.
 3. Ask Claude to translate your outline into `my_loop.py`. Claude adds nothing of its own.
 4. Ask Claude to run the check. For the first `NOT YET` line, work out what your outline does in that
@@ -41,9 +41,9 @@ reached its limit: a claim that runs out of lookups cannot be decided.
 
 One limit is set for you: 12 lookups for a claim.
 
-You will not know every detail of the rules when you start. The check runs your loop in made-up cases,
-and when your design breaks a rule, the check states that rule. Meeting the rules this way is how this
-step is meant to go.
+The check holds your loop to five rules. You will not know every detail of the rules when you start.
+The check runs your loop in made-up cases, and when your design breaks a rule, the check states that
+rule. Learning the rules this way is how this step is meant to go.
 
 **Writing your outline:**
 
@@ -88,7 +88,7 @@ under it.
 
 - Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.
 - List each thing your loop remembers from one turn to the next, and say what would go wrong without it.
-- Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.
+- Now open `reference_loop.py` and compare it with your loop. Describe one difference in the code, and how it changes what the agent does.
 
 **Troubleshooting:**
 
@@ -96,8 +96,6 @@ under it.
   the translation is Claude's to fix.
 - You can't get a rule to pass. Ask Claude to go through the first `NOT YET` line with you; if you are
   still stuck, post that line in `#comp440-f26` on Slack.
-- You wrote Python in `my_loop.py` before this step changed. You may finish it that way, and write the
-  outline of your finished loop in `WRITEUP.md` all the same.
 
 **Hint:** Start with the plainest case: the model asks for one lookup, then gives an answer. Then ask
 what your outline does when the model does something else: asks for two lookups at once, asks for a
@@ -124,7 +122,7 @@ The claim you check in this step:
 2. Ask Claude to run it. Read what comes back, and write down for yourself why you chose that lookup:
    you type these reasons into the table at the end.
 3. Repeat until you have a verdict. If you have made 12 lookups without answering the claim, stop: your
-   verdict is *doesn't say*, as the agent's would be.
+   verdict is *doesn't say*.
 4. Ask Claude to paste your lookups into the table under 1b in `WRITEUP.md`. Then, in your editor, type
    your reason for each in the "Why you chose it" column.
 5. Type your answer to the question in `WRITEUP.md`, in your editor, under 1b.
@@ -232,10 +230,10 @@ finish, and says nothing about how to look things up.
 3. Open **Results** at the top of the homework page, click "Compare two runs", then "Step 1d:
    runs/part1/before with runs/part1/after", and read "Accuracy". A is the run before your
    instructions, B the run after.
-4. Under "Claims that changed", click "Open A and B" to read a claim's two traces side by side. If it
-   says "No claim changed. Every claim in both runs has the same verdict in A and B.", or to see
-   whether a claim's lookups changed where its verdict did not, open the claim in `runs/part1/before`
-   and the same claim in `runs/part1/after`.
+4. Under "Claims that changed", click "Open A and B" to read a claim's two traces side by side. If that
+   section says "No claim changed. Every claim in both runs has the same verdict in A and B.", open a
+   claim in `runs/part1/before` and the same claim in `runs/part1/after`. Do the same to see whether a
+   claim's lookups changed where its verdict did not.
 5. Type your answer to the question in `WRITEUP.md`, in your editor, under 1d.
 
 **Interpreting output:** Claude runs this command. It takes about a minute and costs about 2 cents, or

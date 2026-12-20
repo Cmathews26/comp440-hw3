@@ -12,7 +12,7 @@ answer. The homework page ticks a step when every answer in its section is fille
 In this homework you will:
 
 - Understand what makes a program an *agent*. You will study a language model that picks the next Wikipedia search query, reads the page that comes back, and decides when to stop.
-- Gain hands-on experience with the loop around the model by writing it yourself: its tools, its instructions, and its limit of 12 lookups.
+- Gain hands-on experience with the loop around the model by designing it yourself: its tools, its instructions, and its limit of 12 lookups.
 - Compare the agent with two simpler methods on your claims, and measure how effective each one is.
 - Check the agent's evidence yourself, and decide whether accuracy alone is a fair measure of it.
 
@@ -36,7 +36,7 @@ Which Wikipedia page did it read? Quote the line of the output that shows it.
 
 >
 
-Did that page settle the claim correctly? If not, why do you think the search led there?
+Did that page have what is needed to check the claim? If not, why do you think the search led there?
 
 >
 
@@ -71,7 +71,7 @@ List each thing your loop remembers from one turn to the next, and say what woul
 
 >
 
-Now open `reference_loop.py` and compare it with your loop. Describe one difference in implementation and the resulting effects on agent behavior.
+Now open `reference_loop.py` and compare it with your loop. Describe one difference in the code, and how it changes what the agent does.
 
 >
 
@@ -168,7 +168,7 @@ Is accuracy alone a good measure of this agent? Why or why not?
 
 ## 3a. Sort the failures
 
-Fill in one row for each of the first eight failures in your full run, rows 1 to 8 of the claims table for runs/part2 with "Result" in "The agent" box set to "does not match the dataset's label (any reason)". If you have fewer than eight, fill a row for each and delete the rest.
+Fill in one row for each of the first eight failures in your full run. They are rows 1 to 8 of the claims table for runs/part2 when "Result" in "The agent" box is set to "does not match the dataset's label (any reason)". If you have fewer than eight, fill a row for each and delete the rest.
 
 | Row | Claim (first few words) | Your label | The entry of the trace that shows it | Is the dataset's label right? (yes, no or can't tell) | Claude's label |
 |---|---|---|---|---|---|

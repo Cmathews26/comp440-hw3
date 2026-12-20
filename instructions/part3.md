@@ -6,7 +6,7 @@ most common failure, and write up what you found. It should take about 2 hours.
 Part 3 is extra credit: the homework is complete when Parts 0 to 2 are done. If you do Part 3, finish it
 before you submit.
 
-Back to the [assignment page](../README.md).
+Back to the [README](../README.md).
 
 ## 3a. Sort the failures
 
@@ -42,7 +42,7 @@ give a trace, or say which of you is right.
 
 **Write-up:** In `WRITEUP.md`, under 3a, fill in the table and answer:
 
-- Fill in one row for each of the first eight failures in your full run, rows 1 to 8 of the claims table for runs/part2 with "Result" in "The agent" box set to "does not match the dataset's label (any reason)". If you have fewer than eight, fill a row for each and delete the rest.
+- Fill in one row for each of the first eight failures in your full run. They are rows 1 to 8 of the claims table for runs/part2 when "Result" in "The agent" box is set to "does not match the dataset's label (any reason)". If you have fewer than eight, fill a row for each and delete the rest.
 - Where did you and Claude disagree, and who do you think is right?
 - Which kind of failure was most common? If no kind repeats, say which failure you will aim at in 3b, and why.
 
@@ -53,9 +53,9 @@ tell" is a fine answer.
 
 ## 3b. Make one change
 
-In this step you make one change aimed at your most common failure. You find out whether it fixes that
-failure on your evaluation claims. First, you make your loop count tokens, so that you see what the run
-costs.
+In this step you first make your loop count tokens, so that you see what a run costs. Then you make one
+change aimed at your most common failure, and find out whether it fixes that failure on your evaluation
+claims.
 
 **Words in this step:** A *token* is the unit the Claude API counts text in and charges by, about
 three quarters of a word. Each reply from the model says how many tokens it used.
@@ -82,8 +82,9 @@ three quarters of a word. Each reply from the model says how many tokens it used
 9. Type your answers to the three questions in `WRITEUP.md`, in your editor, under 3b.
 
 **Interpreting output:** Once the line "Count the tokens (extra credit)" says `ok`, `check.py`,
-`evaluate.py` and the results viewer show tokens and cost for every run, the baselines' in `runs/part2` too; the agent's results saved
-before that say "not counted". The run takes about 6 minutes and costs about 21 cents on your key. In the
+`evaluate.py` and the results viewer show tokens and cost. They show them for the baselines in
+`runs/part2` too. The agent's results that were saved before the line said `ok` say "not counted". The
+run takes about 6 minutes and costs about 21 cents on your key. In the
 comparison, A is your full run, `runs/part2`, and B is this run, `runs/part3/after`. The model does not
 give the same answer every time, so a difference of a few claims between the two runs can be chance.
 
@@ -104,8 +105,8 @@ give the same answer every time, so a difference of a few claims between the two
   each reply's `.usage.input_tokens` and `.usage.output_tokens` to it, and pass `tokens` last in every
   `talk.accept(...)` and `talk.stop(...)` (or every `finish(...)`, in a loop without the parts).
 - Claude Code asks you to approve each change to `my_loop.py` or `instructions.md`. That happens in a
-  session continued from another step. Approve the change, or start a new session with the command on
-  this page, which does not ask.
+  session continued from another step. Approve the change, or start a new session with the command the
+  homework page shows for this step, which does not ask.
 - The run stops partway. Run the same command again; it keeps every claim it already finished.
 - The run says its folder has saved results from an earlier version of your agent: you changed
   `instructions.md`, `agent.py`, `wiki.py` or your loop since it started. To start over with the agent
@@ -114,8 +115,9 @@ give the same answer every time, so a difference of a few claims between the two
 
 **Hint:** The change can be to `instructions.md`, to a tool (for example, what `search` returns, in
 `wiki.py`), or to the limit of 12 lookups (in `agent.py`). It can also be to your loop, through your
-outline: for example, send back an answer whose quotes are not word for word in what the agent read
-(`talk.problem_with` in `loop_parts.py` checks them), or warn the model before it runs out of lookups.
+outline: for example, refuse an answer whose quotes are not word for word in what the agent read, and
+ask the model to answer again (`talk.problem_with` in `loop_parts.py` checks the quotes), or warn the
+model before it runs out of lookups.
 Your loop must still pass the check after any change: once a line of the check says `NOT YET`, no agent
 run starts until your loop passes again. Claude will not propose a change, because the choice is yours.
 
@@ -134,9 +136,10 @@ In this step you say what you learned, in your own words.
 - What did your claims show you about Wikipedia as a source? Where it was thin or wrong, why might that be, given who writes it?
 - Your numbers rest on 100 claims. Which of your conclusions would you trust on another 100 claims, which might be chance, and what would you measure to find out?
 
-**Hint:** The agent's cost per claim is under "Cost" for `runs/part3/after` in the results viewer, and
-the one-search baseline's is under "Cost" for `runs/part2`. That is the agent with your change; if your
-change made it do more, say so. Keep each answer free of blank lines, since a blank line ends it. To
+**Hint:** The agent's cost per claim is under "Cost" for `runs/part3/after` in the results viewer. That
+is the cost of the agent with your change, because the full run did not count the agent's tokens; if
+your change made the agent do more, say so. The one-search baseline's cost is under "Cost" for
+`runs/part2`. Keep each answer free of blank lines, since a blank line ends it. To
 start a new paragraph, put a line with just `>` between the two. Claude will not write or suggest a sentence, because the
 write-up is yours. The page does not submit your homework: submit it yourself, as the README's
 Submitting section says.

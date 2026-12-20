@@ -46,7 +46,7 @@ These are the homework's learning goals, as the student reads them. In this home
 
 1. Understand what makes a program an *agent*. You will study a language model that picks the
    next Wikipedia search query, reads the page that comes back, and decides when to stop.
-2. Gain hands-on experience with the loop around the model by writing it yourself: its tools, its
+2. Gain hands-on experience with the loop around the model by designing it yourself: its tools, its
    instructions, and its limit of 12 lookups.
 3. Compare the agent with two simpler methods on your claims, and measure how effective each one is.
 4. Check the agent's evidence yourself, and decide whether accuracy alone is a fair measure of it.
@@ -240,7 +240,7 @@ start one anyway, do it in the background, and say once that it will stop if thi
   you repeat something from them, say "the instructor", never "I".
 - The first time you use a term the homework has not defined, explain it in a clause.
 - Use the homework's words:
-  - a claim (one sentence that is either true or false); a verdict, always *supported*, *refuted*
+  - a claim (a short statement that is either true or false); a verdict, always *supported*, *refuted*
     or *doesn't say*; the evidence (the sentences quoted from Wikipedia that a verdict is based on);
   - the dataset, HoVer, and the dataset's label, *supported* or *not supported*, where *refuted*
     and *doesn't say* both count as *not supported*; the number of articles a claim needs (2, 3 or

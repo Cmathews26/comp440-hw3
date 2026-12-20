@@ -1,11 +1,11 @@
 # COMP 440 HW3: Checking Claims Against Wikipedia
 
 In this homework assignment you will study a small AI agent that checks claims against Wikipedia, and
-measure the effectiveness of different methods. You will:
+measure how well it works compared with two simpler methods. You will:
 
 - Understand what makes a program an *agent*. You will study a language model that picks the next Wikipedia search query,
   reads the page that comes back, and decides when to stop.
-- Gain hands-on experience with the loop around the model by writing it yourself: its tools, its
+- Gain hands-on experience with the loop around the model by designing it yourself: its tools, its
   instructions, and its limit of 12 lookups.
 - Compare the agent with two simpler methods on your claims, and measure how effective each one is.
 - Check the agent's evidence yourself, and decide whether accuracy alone is a fair measure of it.
@@ -17,7 +17,7 @@ Everything is due 8:00am Tuesday, November 24.
 
 ## The claim checking task
 
-The agent is designed to evaluate a claim, one sentence that is either true or false. Here is an
+The agent checks a claim, a short statement that is either true or false. Here is an
 example claim you'll check in Part 0:
 
 > The composer of "Persian Surgery Dervishes" was born on June 24, 1935.
@@ -29,7 +29,10 @@ and reads Wikipedia as it is today.
 The claims come from HoVer, a public dataset of claims that each need two, three or four Wikipedia
 articles to check. Many claims do not name the page that holds the answer, so one fact has to be found before
 you know which page to read next. You will study how the agent
-breaks a claim into pieces, looks up each one, and synthesizes the results. 
+breaks a claim into pieces, looks up each one, and puts the results together.
+
+HoVer gives each claim a label, *supported* or *not supported*, and this homework treats that label as
+the right answer. *Accuracy* is the share of claims where a verdict matches the label.
 
 In Part 1 you design the loop around the model, the program that makes it an agent. Your loop should
 repeatedly call the model with the message history so far, and ask for its next step. It should check
@@ -41,14 +44,14 @@ a claim that runs out of lookups cannot be decided.
 
 You used all of these in earlier homeworks:
 
-- Claude Code, installed and signed in. Run `claude update` first: the commands in this homework need a
-  recent version.
+- Claude Code, Anthropic's coding assistant for the terminal, installed and signed in. Run
+  `claude update` first: the commands in this homework need a recent version.
 - `uv`, the Python package manager. Check it with `uv --version`.
 - git, and your GitHub account.
 - A text editor, for your answers.
 - Your API key, which I sent you by Slack direct message. The agent calls the Claude API directly, not
   through your Claude Code account, so it needs this key. Doing Parts 0 to 2 once costs about 35 cents
-  on your key, and Part 3 about 20 cents more. That is charged to my account for the course, not to you.
+  on your key, and Part 3 about 21 cents more. That is charged to my account for the course, not to you.
 
 ## Getting started
 
@@ -65,7 +68,7 @@ You used all of these in earlier homeworks:
    cd comp440-hw3
    ```
 
-4. Start the homework page:
+4. Start the homework page, a web app that runs on your own laptop:
 
    ```
    uv run python -m workbench
@@ -79,8 +82,8 @@ You used all of these in earlier homeworks:
 
 ## How this homework works
 
-This describes how the homework page is structured, but it is intended that you can follow along with it directly.
-If you are curious, here are additional details.
+The homework page tells you what to do at each step, so you can follow it without reading this section.
+If you are curious, here are more details.
 
 - You talk with Claude to run programs and to ask for explanations. You type your answers in `WRITEUP.md`, in
   your editor.
@@ -88,16 +91,17 @@ If you are curious, here are additional details.
   credit. For each step it shows a short summary and its tasks. Below the tasks, the step's instructions,
   from the pages in `instructions/`, open with a click, part by part: Words in this step, Actions,
   Interpreting output, Write-up, Troubleshooting and Hint (and in 1a, Background and Writing your
-  outline). Open Actions for the exact commands.
-- Claude Code is your tutor and lab assistant for each step. For every step after the first, the homework
+  outline). The tasks are the short list of what has to get done. Actions says how to do it, in more
+  detail.
+- Claude Code is your tutor and lab assistant for each step. Each step tells Claude what the step is
+  about, and what Claude may and may not do for you. For every step after the first, the homework
   page gives two choices, each with a **Copy** button: a prompt to paste into the Claude session you
   already have open, or a command to paste into a terminal tab in the homework's folder to start a new
   session. When you come back to a step, the page shows how to return to the same conversation.
 - Claude does nothing until you ask. Claude Code sometimes asks your permission before it runs a command:
   read the command, and say yes if it is what you asked for.
-- You type your answers yourself, in `WRITEUP.md`, in your editor. Claude will not write them, because
-  you are graded on your own explanations and judgments. A blank line ends an answer, so to start a new
-  paragraph put a line with just `>` between the two.
+- Claude will not write your answers, because you are graded on your own explanations and judgments.
+  A blank line ends an answer, so to start a new paragraph put a line with just `>` between the two.
 - Claude runs commands for you, explains the code, the tools, Wikipedia's API and the scores as often as
   you ask, and pastes a program's output into `WRITEUP.md` where a question asks for it. In step 1a it
   translates your outline of the loop into Python and coaches you, but the structure and the ideas must
@@ -106,39 +110,45 @@ If you are curious, here are additional details.
   run's accuracy, lookups and time, each claim's verdicts from all three versions, the agent's trace one
   entry at a time, and two runs side by side.
 - When every step of a part is ticked, the page saves your conversations with Claude in `TRANSCRIPT.md`,
-  commits your work as `Part N done`, and pushes it to your fork. The commit holds everything git does
-  not ignore: your answers, `instructions.md`, your claims, `runs/`, `TRANSCRIPT.md`, and `record/`, the
-  page's record of each step. Later changes are committed too. I read `TRANSCRIPT.md` when I grade, so
-  start every Claude session in the homework's folder. Don't edit `TRANSCRIPT.md`: the page writes it
-  again before each commit.
+  commits your work as `Part N done`, and pushes it to your fork. Your fork is public, so anyone can
+  read what is pushed, your conversations with Claude included. The commit holds everything git does
+  not ignore: your answers, `my_loop.py`, `instructions.md`, your claims, `runs/`, `TRANSCRIPT.md`, and
+  `record/`, the page's record of each step. Later changes are committed too. I read `TRANSCRIPT.md`
+  when I grade, so start every Claude session in the homework's folder. Don't edit `TRANSCRIPT.md`: the
+  page writes it again before each commit.
 - Two runs are long: the full run in step 1e takes about 10 minutes, and the run after your change in
   step 3b, which is extra credit, about 6 minutes. Start each in a terminal tab of its own, because a run
   started by Claude stops when that Claude session closes.
 
 ## The parts
 
+By the end you have designed the agent's loop (`my_loop.py`) and written its instructions
+(`instructions.md`). You have also run the agent and the two simpler methods on 100 claims, checked
+five of the agent's answers by hand, and written up what you found in `WRITEUP.md`.
+
 | Part | What you do | Weight |
 |---|---|---|
-| [Part 0: Set up and check one claim](instructions/part0.md) | Get your copy running, then check one claim three ways: with an LLM alone, with one Wikipedia search, and with the agent | 15% |
+| [Part 0: Set up and check one claim](instructions/part0.md) | Get your copy running, then check one claim three ways: with the model alone, with one Wikipedia search, and with the agent | 15% |
 | [Part 1: How the agent works](instructions/part1.md) | Design the agent's loop, check one claim yourself with its tools, watch it work, write its instructions, and start the full run while you predict how it will do | 35% |
 | [Part 2: The agent against the baselines](instructions/part2.md) | Compare accuracy by how many articles a claim needs, and check the agent's evidence yourself | 50% |
 | [Part 3 (extra credit): Why the agent fails, and one change](instructions/part3.md) | Sort the agent's failures on your claims, make one change, and write up what you found | Extra credit |
 
 I expect this homework to take about 5 hours in all, in three sittings: about an hour for Part 0,
-a little under 3 hours for Part 1, and about an hour for Part 2. On top of that, the full run in
-Part 1 takes about 10 minutes while you do other things. Part 3, which is extra credit, takes about 2
-hours more, and its run about 6 minutes.
+a little under 3 hours for Part 1, and about an hour for Part 2. That includes the full run in
+Part 1, which takes about 10 minutes: you write your predictions while it runs. Part 3, which is extra
+credit, takes about 2 hours more, and its run about 6 minutes.
 
 ## Words this homework uses
 
-- A **claim** is one sentence that is either true or false.
+- A **claim** is a short statement, one sentence or a few, that is either true or false.
 - A **verdict** is the answer to a claim: *supported*, *refuted* or *doesn't say*.
 - The **evidence** is the sentences quoted from Wikipedia that a verdict is based on.
 - **The agent** is the program in `agent.py` and its loop: `my_loop.py` once yours passes the check in
   step 1a, and **the reference loop**, `reference_loop.py`, until then. In the loop, the model picks the
   next lookup, reads what comes back, and decides when to answer.
 - A **tool** is one of the four things the agent can call: `search`, `read`, `wikidata` and `answer`. A
-  **lookup** is a call to one of the first three. The agent's limit is 12 lookups for one claim.
+  **lookup** is a call to one of the first three. The agent's limit is 12 lookups for one claim. A claim
+  that reaches the limit without an answer gets no verdict, which counts as wrong.
 - A **trace** is the agent's lookups for one claim, in order, with what each returned. An **entry** is
   one numbered line of a trace, a lookup or an answer.
 - **The model** is Claude Haiku, the small LLM that the agent and both baselines call. **Claude** is your
@@ -153,17 +163,20 @@ hours more, and its run about 6 minutes.
   `data/dev.jsonl` for trying things out in Part 1, and 100 **evaluation claims** in `data/eval.jsonl` for
   the full run and Parts 2 and 3.
 - A **run** is one use of `evaluate.py`, saved in a folder under `runs/`.
+- **The homework page** is the web app that `uv run python -m workbench` starts on your laptop. It lists
+  the steps, shows each step's instructions, and ticks a step when it is done. **The results viewer**,
+  under **Results** at the top of the homework page, is where you read your runs.
 
 ## Submitting
 
-Submit once, when Parts 0 to 2 are done, and Part 3 too if you do the extra credit, through the
-[assignment submission form](https://forms.gle/mgKcnqzTGxNaGvteA): choose "Homework submission", then
-"HW3", and give your repository's address. First check on GitHub that your fork shows the `Part 2 done`
-commit, and `Part 3 done` if you did the extra credit, since I grade what is on GitHub.
+Submit once, when Parts 0 to 2 are done, and Part 3 too if you do it. First check on GitHub that your
+fork shows the `Part 2 done` commit, and `Part 3 done` if you did Part 3, since I grade what is on
+GitHub. Then submit through the [assignment submission form](https://forms.gle/mgKcnqzTGxNaGvteA):
+choose "Homework submission", then "HW3", and give your repository's address.
 
 In your repository I look for:
 
-- `WRITEUP.md`, with every answer of Parts 0 to 2 filled in, and of Part 3 if you did the extra credit;
+- `WRITEUP.md`, with every answer of Parts 0 to 2 filled in, and of Part 3 if you did it;
 - your `instructions.md`;
 - your loop, `my_loop.py`;
 - your claims, `data/dev.jsonl` and `data/eval.jsonl`;
@@ -177,7 +190,7 @@ In your repository I look for:
   the address it prints.
 - **The port is in use.** The page tries the next port by itself and prints the address it found. Open
   that address.
-- **Claude says the model in the command is not available.** Delete
+- **Claude says the model named in the command is not available.** Delete
   `--model claude-opus-5-5 --effort medium` from the command, and run the rest of it.
 - **A run says the API key is missing or wrong.** Check in your editor that the key I sent you comes
   right after `ANTHROPIC_API_KEY=` in `.env`. Never paste the key into the chat: your conversations are
@@ -215,7 +228,8 @@ Ask questions in `#comp440-f26` on Slack. Follow the class's
   from, and how each was built to need two to four Wikipedia articles. The claims in `data/dev.jsonl`,
   `data/eval.jsonl` and the claim finder are [HoVer](https://hover-nlp.github.io/)'s, which its authors
   share under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence; they carry
-  the same licence here.
+  the same licence here. The claim finder is the program in `finder/`, which searches HoVer's claims; no
+  step of this homework uses it.
 - The word vectors of the claim finder's search by meaning, in `finder/data/word_vectors.json.gz` and
   `finder/data/claim_vectors.json.gz`, were made from
   [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M), a set of word vectors from the
@@ -243,8 +257,9 @@ Wikipedia has changed". Do it any time after Part 2.
 **Give the agent a fifth tool.** Give the agent a fifth tool that reads one other well-known public site,
 for example a government statistics site or an encyclopedia other than Wikipedia. Tell me which site
 before you start. Do it after Part 2, and after Part 3 if you do it, because it changes the agent. Then
-run the agent on your evaluation claims again. When do the two sources disagree, and how should the
-agent decide which to believe?
+run the agent on your evaluation claims again, with a folder of its own for the results:
+`uv run python evaluate.py data/eval.jsonl --methods agent --out runs/fifth-tool`. When do the two
+sources disagree, and how should the agent decide which to believe?
 
 Write what you found for the last two under a heading `## Extra credit` at the end of `WRITEUP.md`. Keep
 the homework page running while you work on it: once Part 2 is done, the page commits and pushes any

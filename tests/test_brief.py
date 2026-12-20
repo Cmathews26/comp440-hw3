@@ -282,14 +282,13 @@ def test_1a_says_what_the_page_gives_and_what_is_the_students():
     for name in ("`my_loop.py`", "`loop_parts.py`", "`reference_loop.py`", "`check_loop.py`", "`WRITEUP.md`",
                  "uv run python check_loop.py", "runs/part1/loop-check.txt"):
         assert name in page, f"1a doesn't name {name}"
-    for must in ("It does not say how to arrange the loop: that is your job.",
-                 "In your editor, write your outline in the block under 1a in `WRITEUP.md`.",
+    for must in ("In your editor, write your outline in the block under 1a in `WRITEUP.md`.",
                  "Ask Claude to translate your outline into `my_loop.py`. Claude adds nothing of its own.",
                  "Then change your outline, not the Python.",
                  "Say what the loop remembers from one turn to the next",
                  "Say every way the loop stops, and what it stops with: an answer, or no verdict.",
                  "each line of your outline is a comment, with Claude's Python for it under it.",
-                 "do not open it before your loop passes the check.",
+                 "do not open it before then.",
                  "Tell Claude: the translation is Claude's to fix."):
         assert must in page, must
     # No way to keep the reference loop (instructor, Nov 11), anywhere a student reads.
@@ -341,7 +340,7 @@ def test_each_page_title_names_its_part():
 LEARNING_GOALS = [
     "Understand what makes a program an *agent*. You will study a language model that picks the next "
     "Wikipedia search query, reads the page that comes back, and decides when to stop.",
-    "Gain hands-on experience with the loop around the model by writing it yourself: its tools, its "
+    "Gain hands-on experience with the loop around the model by designing it yourself: its tools, its "
     "instructions, and its limit of 12 lookups.",
     "Compare the agent with two simpler methods on your claims, and measure how effective each one is.",
     "Check the agent's evidence yourself, and decide whether accuracy alone is a fair measure of it.",
@@ -570,9 +569,9 @@ def test_each_page_opens_with_its_part_and_links_back(n):
     from workbench.steps import intro
     text = (ROOT / PARTS[n][1]).read_text(encoding="utf-8")
     assert intro(text).startswith(PART_OPENINGS[n]), intro(text)[:80]
-    assert "Back to the [assignment page](../README.md)." in text
+    assert "Back to the [README](../README.md)." in text
     before_first_step = text.split("\n## ", 1)[0]
-    assert "Back to the [assignment page](../README.md)." in before_first_step
+    assert "Back to the [README](../README.md)." in before_first_step
 
 
 def test_3b_says_why_a_continued_session_asks_before_each_edit():
@@ -583,7 +582,7 @@ def test_3b_says_why_a_continued_session_asks_before_each_edit():
     page = one_line(sections((ROOT / "instructions/part3.md").read_text(encoding="utf-8"))["3b. Make one change"])
     assert ("- Claude Code asks you to approve each change to `my_loop.py` or `instructions.md`. That happens in "
             "a session continued from another step. Approve the change, or start a new session with the "
-            "command on this page, which does not ask.") in page
+            "command the homework page shows for this step, which does not ask.") in page
     steps = {s["id"]: s for s in tomllib.loads((ROOT / "steps.toml").read_text(encoding="utf-8"))["step"]}
     assert {"Edit(my_loop.py)", "Edit(instructions.md)"} <= set(steps["3b"]["allow"])
     others = {i for i, s in steps.items() if i != "3b" and "Edit(instructions.md)" in s.get("allow", [])}

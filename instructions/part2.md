@@ -4,7 +4,7 @@ In this part you read the full run you started in 1e: how often each version mat
 label, and whether the agent's evidence supports its verdicts when you check it yourself. It should take
 about an hour.
 
-Back to the [assignment page](../README.md).
+Back to the [README](../README.md).
 
 ## 2a. Compare accuracy
 
@@ -91,7 +91,7 @@ You type every column. Claude can show you each claim's first words and verdict,
 whether the quoted evidence supports it.
 
 When 2b is ticked, the page commits and pushes your work as `Part 2 done`. Submit it yourself, as the
-README's Submitting section says (after Part 3, if you do the extra credit).
+README's Submitting section says (after Part 3, if you do it).
 
 ## What I look for
 
