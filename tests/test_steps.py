@@ -253,6 +253,15 @@ def test_loads_the_way_the_page_does(a):
     assert a.allow == GLOBAL_ALLOW
 
 
+def test_the_help_text_names_the_model_the_commands_use(a):
+    """steps.toml is the one place that sets the model and effort of a step's Claude session. Three
+    files tell the reader which flags to delete when that model is not available, and each must
+    name the same flags."""
+    flags = f"--model {a.model} --effort {a.effort}"
+    for name in ("README.md", "instructions/part0.md", "workbench/README.md"):
+        assert flags in flat((REPO / name).read_text()), name
+
+
 def test_top_level_keys():
     data = raw()
     assert data.get("upstream") == "https://github.com/shilad/comp440-hw3"

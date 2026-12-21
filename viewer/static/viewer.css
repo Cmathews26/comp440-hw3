@@ -124,7 +124,6 @@ fieldset.method legend { font-size: 13px; font-weight: 600; color: var(--ink); p
 label.check { display: flex; gap: 8px; align-items: center; font-size: 14.5px; padding-bottom: 6px; }
 .actions { gap: 16px; }
 button[type="submit"] { border: 1px solid var(--link); background: var(--link); color: var(--surface); border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 14.5px; }
-.js button[type="submit"].auto-hidden { display: none; }
 .count { font-size: 15px; margin: 10px 0 2px; padding: 6px 0; position: sticky; top: 0; z-index: 2; background: var(--bg); max-width: none; }
 .linkbtn { all: unset; cursor: pointer; color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .linkbtn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

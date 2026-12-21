@@ -44,11 +44,9 @@ sample_claim = 'The composer of "Persian Surgery Dervishes" was born on June 24,
 overview = "README.md"
 writeup = "WRITEUP.md"
 # Every step after the first can be done in a new Claude session, or in the session the student
-# already has open (instructor, Nov 11: "i'd like to rework so that i always have the option of
-# continuing an existing claude session (from a previous step) or starting a new one. Give both in
-# the web ui."). The page shows both: a one-line prompt to paste into the open session ("Start step
-# 0c. Read .workbench/0c.md and follow it ..."), and the terminal command for a new session, under
-# which it says to type /exit first if another session is open in that terminal.
+# already has open. The page shows both: a one-line prompt to paste into the open session ("Start
+# step 0c. Read .workbench/0c.md and follow it ..."), and the terminal command for a new session,
+# under which it says to type /exit first if another session is open in that terminal.
 # The first task the page lists in every step says how to start it with Claude; the page ticks it
 # once Claude has started on the step. A step may give its own `start_task`, and an empty one is
 # left out (0a's own third task says when to start). `stop_task` would be a last task, with no tick;
@@ -56,8 +54,7 @@ writeup = "WRITEUP.md"
 start_task = "First, start this step with Claude: paste the prompt on this page into the Claude session you have open, or paste the command into a terminal in your homework folder to start a new session."
 stop_task = ""
 # Shown once in a step's Tasks, above its write-up questions, in place of "Type it in WRITEUP.md"
-# under each one (instructor, Nov 11: "Should I be talking with Claude? Should I be typing in the
-# writeup? Clarify."). "Your answers", not "them": in 1b, 2a and 3a a question asks Claude to paste
+# under each one. "Your answers", not "them": in 1b, 2a and 3a a question asks Claude to paste
 # output or its own kinds of failure.
 answers_task = "Type your answers in WRITEUP.md, in your editor. Claude writes there only where a question asks it to paste something."
 # Shown once near the top of the homework page, under the learning goals. README's "How this
@@ -74,8 +71,8 @@ upstream = "https://github.com/shilad/comp440-hw3"
 # theirs in step 1a. The student opens reference_loop.py in their own editor for 1a's last
 # question, and may paste lines of it into the chat to talk about them.
 never_read = [".env", "reference_loop.py", "tests/test_loop_check.py"]
-# The model and effort every step's Claude Code session starts with (instructor, Nov 9), so each
-# student gets the same tutor whatever their own default is.
+# The model and effort every step's Claude Code session starts with, so each student gets the
+# same tutor whatever their own default is.
 model = "claude-opus-5-5"
 effort = "medium"
 

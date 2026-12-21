@@ -572,16 +572,6 @@ def same_text(sent, words):
                              and view(sent[0]) == ("text", words))
 
 
-def same_items(a, b):
-    """The same items, in any order."""
-    rest = list(b)
-    for item in a:
-        if item not in rest:
-            return False
-        rest.remove(item)
-    return not rest
-
-
 def after_reply(request):
     """The turns after the last assistant turn in a request: what the loop added after the
     model's latest reply."""
