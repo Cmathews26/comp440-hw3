@@ -224,19 +224,10 @@ Ask questions in `#comp440-f26` on Slack. Follow the class's
 ## Resources
 
 - [The HoVer paper](https://arxiv.org/abs/2011.03088) (Jiang et al., 2020) says where the claims come
-  from, and how each was built to need two to four Wikipedia articles. The claims in `data/dev.jsonl`,
-  `data/eval.jsonl` and the claim finder are [HoVer](https://hover-nlp.github.io/)'s, which its authors
-  share under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence; they carry
-  the same licence here. The claim finder is the program in `finder/`, which searches HoVer's claims; no
-  step of this homework uses it.
-- The word vectors of the claim finder's search by meaning, in `finder/data/word_vectors.json.gz` and
-  `finder/data/claim_vectors.json.gz`, were made from
-  [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M), a set of word vectors from the
-  model2vec project, which its authors share under the MIT licence. `finder/build_data.py` says how.
-- The one-line descriptions of articles that the claim finder shows, in `finder/data/claims.json.gz`, are
-  Wikipedia's short descriptions, fetched on November 10, 2026. Like the rest of Wikipedia, they are
-  shared under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence, and they
-  carry the same licence here.
+  from, and how each was built to need two to four Wikipedia articles. The claims in `data/dev.jsonl`
+  and `data/eval.jsonl` are [HoVer](https://hover-nlp.github.io/)'s, which its authors share under the
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence; they carry the same licence
+  here.
 - [Wikipedia's API documentation](https://www.mediawiki.org/wiki/API:Main_page) describes what the
   agent's tools use to search and read pages.
 

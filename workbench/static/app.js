@@ -18,7 +18,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 // A task, a question or a record line as the steps file or the write-up writes it: plain text,
 // escaped first, except that *italic* and **bold** show as such, a `code` span as code, and a
 // [link](address) as a link in a new tab when the address starts with https://, http:// or one /
-// (a page of this homework page, such as /claims/). Any other link shows as its words. Nothing
+// (a page of this homework page, such as /results/). Any other link shows as its words. Nothing
 // else in the text can become markup.
 const WEB = /^(https?:\/\/|\/(?!\/))/;
 const linkText = (t) => t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,

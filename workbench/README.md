@@ -105,7 +105,7 @@ the page lists their subjects with an **Update** button. The button:
    it to) and follows it.
 
 After an update the page reads `steps.toml` and the brief's pages again without a restart (it
-does this whenever they change). If anything under `workbench/`, `viewer/` or `finder/` changed, it
+does this whenever they change). If anything under `workbench/` or `viewer/` changed, it
 asks the student to restart the page: Ctrl-C in its terminal, then start it again.
 
 ## The results viewer
@@ -121,16 +121,6 @@ viewer isn't installed. A step whose `files` exist under `runs/` links to
 link for files elsewhere (`.env`, `data/my-claims.jsonl`). A step with `hide_results = true` (1e,
 which asks the student not to look at the full run's results yet) gets no such link, and its
 record lists no files under `runs/`; the "Results" link in the header stays.
-
-## The claim finder
-
-Addresses under `/claims` belong to the claim finder in `finder/`, mounted the same way. Since
-Nov 11 no step uses it and the header has no link to it; the routes stay until the instructor
-decides whether to delete `finder/`. `finder.web.handle(method, path, query, body, repo)`
-returns `(status, content type, body)`, with `body` the bytes of a POST. `/claims` redirects to
-`/claims/`. `finder/web.py` lists its addresses; it imports `finder.search` only when a search or
-a save arrives, so the page starts without it. Without `finder/`, `/claims` says in one sentence
-that the claim finder isn't installed.
 
 ## A step's Claude session
 
@@ -221,7 +211,7 @@ write-up questions, numbered for a step with `setup = true`), then every labeled
 section (Words in this step, Actions, Write-up, Hint, and any other label) folded, each opened with
 a click. A task's or a question's text may hold `code` spans and
 `[links](address)`: an address that starts with `https://`, `http://` or one `/` (a page of the
-homework page itself, such as `/claims/`) becomes a link that opens in a new tab, and any other
+homework page itself, such as `/results/`) becomes a link that opens in a new tab, and any other
 shows as its words. A part with `extra_credit = true` shows as "Part 3 (extra credit)"; the count
 at the top counts only the required steps and says which part is extra credit. Its steps still open
 in order and its "Part 3 done" commit is made as for any part.

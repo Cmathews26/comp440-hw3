@@ -422,13 +422,8 @@ def test_nothing_removed_comes_back(name):
 @pytest.mark.parametrize("name", OWNED)
 def test_nothing_students_read_sends_them_to_the_claim_finder(name):
     """Step 0b is gone (the instructor, Nov 11: "drop 0b"), and with it the claim finder, the
-    student's topics and the 112 claims they selected; the later steps of Part 0 are 0b to 0d.
-    README's Resources section keeps the licence notices for the claim finder's data, which stays in
-    the repository."""
-    text = (ROOT / name).read_text(encoding="utf-8")
-    if name == "README.md":
-        text = re.sub(r"(?s)\n## Resources\n.*?(?=\n## )", "\n", text)
-    text = one_line(text)
+    student's topics and the 112 claims they selected; the later steps of Part 0 are 0b to 0d."""
+    text = one_line((ROOT / name).read_text(encoding="utf-8"))
     for gone in ("claim finder", "**Find claims**", "my-topic", "finder/search.py", "topics", "112",
                  "dataset of claims about", "retrieval"):
         assert gone not in text, f"{name} still has {gone!r}"

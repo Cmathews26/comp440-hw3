@@ -15,10 +15,6 @@ random.Random(440) after sorting by uid, 300 claims in all. Two thirds of it,
 EVAL_CELLS: 34, 33 and 33 claims that need 2, 3 and 4 articles, and 50 of
 each label. The dev set is 12 claims from the other third, 2 for each number
 of articles and label, so the two never share a claim.
-
-Until Nov 11, 2026 the eval set was all 200, and a step of the homework had
-each student replace both files with claims they selected in the claim finder
-(finder/). The step is gone, and EVAL_CELLS cut the 200 to the 100 that ship.
 """
 
 import json

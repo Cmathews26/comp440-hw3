@@ -858,11 +858,11 @@ def test_a_code_span_or_a_link_in_a_task_or_question_shows_as_such_and_nothing_e
         "Is <b>this</b> bold? `<i>x</i>`": "Is &lt;b&gt;this&lt;/b&gt; bold? <code>&lt;i&gt;x&lt;/i&gt;</code>",
         "Write *supported* or `doesn't say`.": "Write <em>supported</em> or <code>doesn't say</code>.",
         "A **bold** word, a `*code*` span and 2 * 3 * 4.": "A <strong>bold</strong> word, a <code>*code*</code> span and 2 * 3 * 4.",
-        "Select 112 claims in the [claim finder](/claims/) and save them.":
-            'Select 112 claims in the <a href="/claims/" target="_blank" rel="noopener">claim finder</a> and save them.',
-        "Read the [retrieval code](https://github.com/shilad/comp440-hw3/blob/main/finder/search.py#L1-L165) in `finder/search.py`.":
-            'Read the <a href="https://github.com/shilad/comp440-hw3/blob/main/finder/search.py#L1-L165" '
-            'target="_blank" rel="noopener">retrieval code</a> in <code>finder/search.py</code>.',
+        "Open the [results viewer](/results/) and find the run.":
+            'Open the <a href="/results/" target="_blank" rel="noopener">results viewer</a> and find the run.',
+        "Read the [loop's parts](https://github.com/shilad/comp440-hw3/blob/main/loop_parts.py#L1-L60) in `loop_parts.py`.":
+            'Read the <a href="https://github.com/shilad/comp440-hw3/blob/main/loop_parts.py#L1-L60" '
+            'target="_blank" rel="noopener">loop\'s parts</a> in <code>loop_parts.py</code>.',
         "[a](javascript:void) [b](//elsewhere.example) [c](notes.md)": "a b c",   # only words
         'A [quoted](https://x.example/"onclick=1) link': 'A <a href="https://x.example/&quot;onclick=1" '
                                                           'target="_blank" rel="noopener">quoted</a> link',
