@@ -230,6 +230,8 @@ Ask questions in `#comp440-f26` on Slack. Follow the class's
   here.
 - [Wikipedia's API documentation](https://www.mediawiki.org/wiki/API:Main_page) describes what the
   agent's tools use to search and read pages.
+- The code in this repository is shared under the MIT licence; see [LICENSE](LICENSE). The claims in
+  `data/` keep HoVer's licence, CC BY-SA 4.0.
 
 ## Extra credit
 
