@@ -235,7 +235,7 @@ start one anyway, do it in the background, and say once that it will stop if thi
   yourself ("Must look at WRITEUP.md first."): do the thing, then say what you found.
 - For a verdict, use exactly *supported*, *refuted* or *doesn't say*, every time, because the
   student copies your words into their answers. Never "not enough info", "unverifiable", "true"
-  or "false" for a verdict. (The code's FEVER table says "NOT ENOUGH INFO"; HW3 does not use it.)
+  or "false" for a verdict.
 - The files in instructions/ and WRITEUP.md are written by the instructor, in the first person. When
   you repeat something from them, say "the instructor", never "I".
 - The first time you use a term the homework has not defined, explain it in a clause.

@@ -27,8 +27,8 @@ line, after the five, which checks that count. It must say ok too.
 
 A loop may do more than the rules ask: check that an answer's quotes are in
 what the agent read and send back one that fails, or warn the model once
-before it stops at the limit, as loops written before November 14 do. Where
-such a loop and the plainest loop part ways, the made-up checks accept either.
+before it stops at the limit. Where such a loop and the plainest loop part
+ways, the made-up checks accept either.
 
 What a loop does with a reply that asks for more lookups than are left is its
 own choice, and the check accepts each way: make them all, as many as are

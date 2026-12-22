@@ -198,7 +198,7 @@ def money(run: R.Run) -> bool:
 NOT_COUNTED = "not counted"   # a result saved by a loop that did not count tokens
 
 
-def verdict_cell(row: dict | None, nn: str = "the dataset's label", long: bool = False) -> str:
+def verdict_cell(row: dict | None, long: bool = False) -> str:
     """A verdict with a mark for whether it matches the label, and the same in words: in full
     on a claim's page, "matches" or "does not match" in a table (whose legend says the rest)."""
     o = R.outcome(row)
@@ -208,12 +208,12 @@ def verdict_cell(row: dict | None, nn: str = "the dataset's label", long: bool =
     cls, mk = ("correct", "✓") if ok else ("wrong", "✗")
     if long:  # one sentence that reads by itself
         if o == "error":
-            said = f"It stopped with an error, which does not match {nn}."
+            said = f"It stopped with an error, which does not match {LABEL}."
         elif row["verdict"] is None:
-            said = f"It gave no verdict, which does not match {nn}."
+            said = f"It gave no verdict, which does not match {LABEL}."
         else:
             said = (f"The verdict is <em>{e(row['verdict'])}</em>, which "
-                    f"{'matches' if ok else 'does not match'} {nn}.")
+                    f"{'matches' if ok else 'does not match'} {LABEL}.")
         return (f'<span class="o {cls} long"><span class="mk" aria-hidden="true">{mk}</span>'
                 f'<span class="says">{said}</span></span>')
     text = "stopped with an error" if o == "error" else (row["verdict"] if row["verdict"] is not None
@@ -223,29 +223,13 @@ def verdict_cell(row: dict | None, nn: str = "the dataset's label", long: bool =
             f'{e(text)}<span class="says">{words}</span></span>')
 
 
-def sources_of(items) -> set:
-    return {it.get("source") for it in items}
+# What a verdict is compared with, in the words students see.
+LABEL = "the dataset's label"
 
-
-def noun(items) -> str:
-    """What a verdict is compared with, in the words students see."""
-    sources = sources_of(items)
-    if sources and sources <= {"mine"}:
-        return "your verdict"
-    if "mine" in sources:
-        return "the label"
-    return "the dataset's label"
-
-
-def matched_means(items) -> str:
-    """How a verdict is matched with the label: behind a click, once on a page."""
-    sources = sources_of(items)
-    if sources and sources <= {"mine"}:
-        return "A verdict matches your verdict, the one in your claims file, when the two are the same."
-    text = "A verdict matches the dataset's label when the two agree"
-    text += (", or, for your own claims, when it is your verdict. " if "mine" in sources else ". ")
-    return text + ("HoVer labels each claim only <em>supported</em> or <em>not supported</em>, so "
-                   "<em>refuted</em> and <em>doesn't say</em> both count as <em>not supported</em>.")
+# How a verdict is matched with the label: behind a click, once on a page.
+MATCHED_MEANS = ("A verdict matches the dataset's label when the two agree. HoVer labels each claim only "
+                 "<em>supported</em> or <em>not supported</em>, so <em>refuted</em> and "
+                 "<em>doesn't say</em> both count as <em>not supported</em>.")
 
 
 def more(summary: str, body: str) -> str:
@@ -253,9 +237,7 @@ def more(summary: str, body: str) -> str:
     return f'<details class="more"><summary>{summary}</summary><p class="small">{body}</p></details>'
 
 
-def legend(items) -> str:
-    nn = noun(items)
-    return f'<p class="legend small">A ✓ means the verdict matches {nn}, and a ✗ means it does not.</p>'
+LEGEND = f'<p class="legend small">A ✓ means the verdict matches {LABEL}, and a ✗ means it does not.</p>'
 
 
 def wiki_url(title: str, section: str | None = None) -> str:
@@ -324,8 +306,7 @@ def home(repo: Path, q: dict) -> str:
         if run is not None:
             runs[rel] = run
     if runs:
-        out.append(more("What “Matched” means", matched_means(
-            [it for r in runs.values() for it in r.items.values()] or [{}])))
+        out.append(more("What “Matched” means", MATCHED_MEANS))
     if len(runs) > 1:
         out.append(f'<p>{a(link("/compare"), "Compare two runs")}</p>')
     for part in (0, 1, 2, 3, None):
@@ -461,9 +442,8 @@ VERDICT_CHOICES = {"": "any verdict", "supported-or-refuted": "supported or refu
                    "none": "no verdict"}
 
 
-def outcomes(items) -> dict:
-    return {"": "any result", "matched": f"matches {noun(items)}",
-            "unmatched": f"does not match {noun(items)} (any reason)",
+OUTCOMES = {"": "any result", "matched": f"matches {LABEL}",
+            "unmatched": f"does not match {LABEL} (any reason)",
             "none": "gave no verdict", "error": "stopped with an error", "notrun": "not run yet"}
 
 
@@ -605,12 +585,11 @@ def run_facts(run: R.Run) -> str:
 
 
 def accuracy_section(run: R.Run) -> str:
-    items = list(run.items.values())
     out = ['<section aria-labelledby="h-acc"><h2 id="h-acc">Accuracy</h2>']
     sts = {m: R.stats(run, m) for m in run.methods}
     out.append(accuracy_table(run.methods, sts, R.group_names(run),
-                              f"How many verdicts matched {noun(items)}, by the number of articles a claim needs"))
-    out.append(more("How matches are counted", matched_means(items)))
+                              f"How many verdicts matched {LABEL}, by the number of articles a claim needs"))
+    out.append(more("How matches are counted", MATCHED_MEANS))
     if len({sts[m]["n"] for m in run.methods}) > 1:
         out.append('<p class="note">The versions do not all have results for the same claims yet. Each '
                    'column counts only the claims that version has finished.</p>')
@@ -760,8 +739,6 @@ def select(name: str, label: str, choices: dict, value: str) -> str:
 def claims_section(run: R.Run, f: dict) -> str:
     ids = filtered(run, f)
     m_focus = focus(run)
-    items = list(run.items.values())
-    label_name = "Your verdict" if noun(items) == "your verdict" else "The dataset's label"
     numbers = sorted({R.hops_text(run.items[i]) or "none" for i in run.ids})
     labels = sorted({R.label_text(run.items[i]) for i in run.ids})
     out = ['<section aria-labelledby="claims"><h2 id="claims" tabindex="-1">Claims</h2>',
@@ -773,12 +750,12 @@ def claims_section(run: R.Run, f: dict) -> str:
            f'value="{e(f.get("q", ""))}" placeholder="words in the claim"></label>',
            select("articles", "The number of articles", {"": "any number",
                   **{h: (h if h != "none" else "not given") for h in numbers}}, f.get("articles", "")),
-           select("label", label_name, {"": "any", **{x: x for x in labels}}, f.get("label", "")),
+           select("label", "The dataset's label", {"": "any", **{x: x for x in labels}}, f.get("label", "")),
            select("sort", "Order", sorts(run) if m_focus else {"": SORTS[""]}, f.get("sort", "")),
            '</div><div class="row">']
     for m in run.methods:
         out.append(f'<fieldset class="method"><legend>The {e(R.method_name(m))}</legend>'
-                   + select("r_" + m, "Result", outcomes(items), f.get("r_" + m, ""))
+                   + select("r_" + m, "Result", OUTCOMES, f.get("r_" + m, ""))
                    + select("v_" + m, "Verdict", VERDICT_CHOICES, f.get("v_" + m, "")) + '</fieldset>')
     if "agent" in run.methods:
         checked = " checked" if f.get("used_all") else ""
@@ -788,15 +765,14 @@ def claims_section(run: R.Run, f: dict) -> str:
                f'{a(link("/run", dir=run.rel) + "#claims", "Clear the filters")}</div></form>')
     out.append(f'<p class="count" role="status" aria-live="polite">Showing <strong>{len(ids):,}</strong> '
                f'of {plural(len(run.ids), "claim")}.</p>')
-    nn = noun(items)
-    out.append(legend(items))
+    out.append(LEGEND)
     if not ids:
         out.append('<p class="empty">No claims match these filters.</p></section>')
         return "".join(out)
     sort_note = f" (the {e(R.method_name(m_focus))})" if m_focus else ""
     out.append('<div class="scroll"><table class="grid claims"><thead><tr>'
                '<th scope="col" class="num">Row</th><th scope="col">Claim</th>'
-               f'<th scope="col">{label_name}</th><th scope="col" class="num">Number of articles</th>')
+               '<th scope="col">The dataset\'s label</th><th scope="col" class="num">Number of articles</th>')
     out += [f'<th scope="col">The {e(R.method_name(m))}</th>' for m in run.methods]
     show = money(run)
     if m_focus:
@@ -810,7 +786,7 @@ def claims_section(run: R.Run, f: dict) -> str:
                    f'<td class="claimcell">{a(href, e(item["claim"]))}</td>'
                    f'<td class="nowrap">{e(R.label_text(item))}</td><td class="num">{e(R.hops_text(item))}</td>')
         for m in run.methods:
-            out.append(f'<td class="nowrap">{verdict_cell(run.rows[m].get(i), nn)}</td>')
+            out.append(f'<td class="nowrap">{verdict_cell(run.rows[m].get(i))}</td>')
         if m_focus:
             row = run.rows[m_focus].get(i)
             cost = "" if not row else (NOT_COUNTED if row["cost_usd"] is None else dollars(row["cost_usd"]))
@@ -845,7 +821,7 @@ def claim_page(repo: Path, q: dict) -> str:
     full = q.get("full") == "1"
     out = [nav, claim_head(item, run.items[i].get("source") is not None,
                            [("", run.rows["agent"].get(i))] if "agent" in run.rows else [])]
-    out.append(more("How matches are counted", matched_means([item])))
+    out.append(more("How matches are counted", MATCHED_MEANS))
     cols = []
     for m in run.methods:
         row = run.rows[m].get(i)
@@ -853,7 +829,7 @@ def claim_page(repo: Path, q: dict) -> str:
         if (m, i) in run.relabelled:
             note = ('<p class="note">The label in <code>data/</code> has changed since this run. The run '
                     f'saved this result as {"matching" if row["correct"] else "not matching"}.</p>')
-        cols.append(result_card(m, row, note, anchor_for=m, nn=noun([item]), show_cost=money(run)))
+        cols.append(result_card(m, row, note, anchor_for=m, show_cost=money(run)))
     out.append(f'<div class="cards n{len(cols)}">{"".join(cols)}</div>')
     for m in reversed(run.methods):  # the agent first: its trace is the long one
         row = run.rows[m].get(i)
@@ -879,11 +855,8 @@ def claim_head(item: dict, known: bool, reads: list | None = None) -> str:
     marked with whether the agent read each one. `reads` is [(name of the run, the agent's row)]."""
     out = [f'<h1 class="claim">{e(item["claim"])}</h1><div class="facts">']
     if known:
-        if item.get("source") == "mine":
-            said = f'Your verdict is <strong>{e(R.label_text(item))}</strong>. This is one of your own claims.'
-        else:
-            said = f"The dataset's label is <strong>{e(R.label_text(item))}</strong>"
-            said += (f", and the claim needs {e(R.hops_text(item))} articles." if R.hops_text(item) else ".")
+        said = f"The dataset's label is <strong>{e(R.label_text(item))}</strong>"
+        said += (f", and the claim needs {e(R.hops_text(item))} articles." if R.hops_text(item) else ".")
         out.append(f"<p>{said}</p>")
         if isinstance(item.get("articles"), list) and item["articles"]:
             out.append(articles_html(item, reads or []))
@@ -913,12 +886,11 @@ def articles_html(item: dict, reads: list) -> str:
 
 
 def result_card(method: str, row: dict | None, note: str = "", anchor_for: str = "",
-                title: str | None = None, mark: bool = True, nn: str = "the dataset's label",
-                show_cost: bool = False) -> str:
+                title: str | None = None, mark: bool = True, show_cost: bool = False) -> str:
     title = f'<h2 class="card-title">{title or "The " + e(R.method_name(method))}</h2>'
     if row is None:
         return f'<article class="card">{title}<p class="empty">No result for this claim yet.</p></article>'
-    shown = verdict_cell(row, nn, long=True) if mark else f'<span class="o">{e(row["verdict"] or "no verdict")}</span>'
+    shown = verdict_cell(row, long=True) if mark else f'<span class="o">{e(row["verdict"] or "no verdict")}</span>'
     if not mark:
         shown = (f'<span class="o">The verdict is <em>{e(row["verdict"])}</em>.</span>' if row["verdict"] is not None
                  else '<span class="o">It gave no verdict.</span>')
@@ -1117,9 +1089,8 @@ def check_page(repo: Path, q: dict) -> str:
         row["correct"] = R.RULES.is_correct(item, row["verdict"]) if not row["failed"] else False
         out.append(claim_head(item, True, [("", row)] if method == "agent" else []))
         out.append(f'<p class="small">The label comes from <code>{e(name)}</code>.</p>')
-        out.append(more("How matches are counted", matched_means([item])))
-        card = result_card(method, row, anchor_for=method, nn=noun([item]),
-                           show_cost=R.RULES.counts_tokens(repo))
+        out.append(more("How matches are counted", MATCHED_MEANS))
+        card = result_card(method, row, anchor_for=method, show_cost=R.RULES.counts_tokens(repo))
     else:
         out.append(f'<h1 class="claim">{e(row.get("claim", ""))}</h1>')
         out.append('<p class="small">This claim is in no file in <code>data/</code>, so there is no label '
@@ -1195,8 +1166,7 @@ def compare_page(repo: Path, q: dict) -> str:
         out.append('<p class="empty">These two runs have no version in common, so there is nothing to compare.</p>')
         return shell("Compare two runs", "".join(out), ["Compare two runs"])
     common = {m: [i for i in A.ids if i in A.rows[m] and i in B.rows[m]] for m in shared}
-    items = [A.items[i] for m in shared for i in common[m]]
-    out.append(more("How matches are counted", matched_means(items)))
+    out.append(more("How matches are counted", MATCHED_MEANS))
     for m in shared:
         na, nb, nc = len(A.rows[m]), len(B.rows[m]), len(common[m])
         if not (na == nb == nc):
@@ -1210,7 +1180,7 @@ def compare_page(repo: Path, q: dict) -> str:
     for m in shared:
         sa, sb = R.stats(A, m, common[m]), R.stats(B, m, common[m])
         out.append(accuracy_table([m], {m: sa}, R.group_names(A, common[m]),
-                                  f"How many of the {e(R.method_name(m))}'s verdicts matched {noun(items)}, "
+                                  f"How many of the {e(R.method_name(m))}'s verdicts matched {LABEL}, "
                                   "by the number of articles a claim needs", {m: sb}))
     out.append('</section>')
     # cost: tokens and dollars only when the pages show cost
@@ -1249,7 +1219,7 @@ def compare_page(repo: Path, q: dict) -> str:
     counts = {k: sum(1 for c in changes if c[2] == k) for k in CHANGE_KINDS if k}
     shown = [c for c in changes if (not kind_f or c[2] == kind_f) and (not meth_f or c[1] == meth_f)]
     out.append('<section aria-labelledby="h-changes"><h2 id="h-changes" tabindex="-1">Claims that changed</h2>')
-    out.append(f'<p>A claim is listed when its verdict, or whether it matched {noun(items)}, differs between '
+    out.append(f'<p>A claim is listed when its verdict, or whether it matched {LABEL}, differs between '
                'A and B.</p><ul class="kinds">' + "".join(
                    f'<li>{a(link("/compare", a=A.rel, b=B.rel, kind=k, m=meth_f) + "#h-changes", CHANGE_KINDS[k])}: '
                    f'{n:,}</li>' for k, n in counts.items()) + '</ul>')
@@ -1265,7 +1235,7 @@ def compare_page(repo: Path, q: dict) -> str:
         out.append('<p class="empty">No claims changed in this way.</p>' if changes else
                    '<p class="empty">No claim changed. Every claim in both runs has the same verdict in A and B.</p>')
     else:
-        out.append(legend(items))
+        out.append(LEGEND)
         out.append('<div class="scroll"><table class="grid claims"><thead><tr><th scope="col" class="num">Row</th>'
                    '<th scope="col">Claim</th><th scope="col">Label</th><th scope="col" class="num">Number of articles</th>'
                    '<th scope="col">Version</th><th scope="col">A</th><th scope="col">B</th>'
@@ -1276,8 +1246,8 @@ def compare_page(repo: Path, q: dict) -> str:
             out.append(f'<tr><td class="num">{n}</td><td class="claimcell">{a(href, e(item["claim"]))}</td>'
                        f'<td class="nowrap">{e(R.label_text(item))}</td>'
                        f'<td class="num">{e(R.hops_text(item))}</td><td class="nowrap">{e(R.method_name(m))}</td>'
-                       f'<td class="nowrap">{verdict_cell(A.rows[m][i], noun([item]))}</td>'
-                       f'<td class="nowrap">{verdict_cell(B.rows[m][i], noun([item]))}</td>'
+                       f'<td class="nowrap">{verdict_cell(A.rows[m][i])}</td>'
+                       f'<td class="nowrap">{verdict_cell(B.rows[m][i])}</td>'
                        f'<td class="nowrap">{a(href, "Open A and B")}</td></tr>')
         out.append('</tbody></table></div>')
     out.append('</section>')
@@ -1363,13 +1333,13 @@ def compare_claim(A: R.Run, B: R.Run, q: dict) -> str:
     item = A.items[i]
     full = q.get("full") == "1"
     reads = [(side, run.rows["agent"].get(i)) for side, run in (("A", A), ("B", B))] if m == "agent" else []
-    out = [nav, claim_head(item, "source" in item, reads), more("How matches are counted", matched_means([item]))]
+    out = [nav, claim_head(item, "source" in item, reads), more("How matches are counted", MATCHED_MEANS)]
     cols = []
     for side, run in (("A", A), ("B", B)):
         row = run.rows[m].get(i)
         who = f"{side.lower()}-{m}"
         card = result_card(m, row, anchor_for=who, title=f"{side}: <code>{e(run.rel)}</code>",
-                           nn=noun([item]), show_cost=money(run))
+                           show_cost=money(run))
         trace = ""
         if row and row["trace"]:
             trace = trace_section(who, row, full, heading="h3", title=f"{side}'s trace", toggle=link(

@@ -232,7 +232,7 @@ def body(s: Step, a: Assignment, repo: Path) -> str:
 # XXXX.
 #
 # Quote layout (HW3): "# Part N: Title", then one "## " section per step, whose heading starts
-# with the step's name ("## 0b. Ask the model with no tools"; older copies say "## Step 2: ...").
+# with the step's name ("## 0b. Ask the model with no tools").
 # Each question is a paragraph followed by a line that starts with ">"; the answer is what follows
 # the ">". A Markdown table is a slot too, filled when every row that isn't empty has every cell
 # filled, and so is a fenced block that a paragraph asks Claude to paste into. A slot's key is
@@ -271,7 +271,7 @@ def read_slots(text: str) -> dict[str, str]:
 
 
 def layout(text: str) -> str:
-    """"quote" for HW3's layout, "heading" for the older one."""
+    """"quote" for HW3's layout, "heading" for the other."""
     return "quote" if any(QUOTE.match(line) for line in text.splitlines()) else "heading"
 
 

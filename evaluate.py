@@ -2,11 +2,11 @@
 
     uv run python evaluate.py data/eval.jsonl --out runs/part2
 
-Each line of the claims file is a JSON object with: id, claim, source, label and,
-for HoVer, hops (how many Wikipedia articles the claim needs). In this homework
-every claim is HoVer's ("source": "hover"): data/dev.jsonl and data/eval.jsonl
-hold the homework's claims, the same for every student. The label is the
-dataset's own, SUPPORTED or NOT_SUPPORTED.
+Each line of the claims file is a JSON object with: id, claim, source, label and
+hops (how many Wikipedia articles the claim needs). Every claim is HoVer's
+("source": "hover"): data/dev.jsonl and data/eval.jsonl hold the homework's
+claims, the same for every student. The label is the dataset's own, SUPPORTED
+or NOT_SUPPORTED.
 
 Every result is saved as it finishes, so if a run stops partway you can start
 it again and it picks up where it left off. A claim that fails with an error,
@@ -133,22 +133,13 @@ def check_saved_agent(out_dir, items):
                  f"changed ({why}), and nothing was run again. That is fine if you meant "
                  "to keep them. To replace them with a new run, add --fresh to the command.")
 
-# The dataset labels, as the three verdicts the agent can give.
-FEVER = {"SUPPORTS": "supported", "REFUTES": "refuted", "NOT ENOUGH INFO": "doesn't say"}
-
-
 def is_correct(item, verdict):
-    """HoVer only says SUPPORTED or NOT_SUPPORTED, so for HoVer "refuted" and
-    "doesn't say" both count as not supported. FEVER keeps all three, and so
-    do your own claims, which carry your verdict as their label. A run that
-    gave no verdict is wrong, whatever the label."""
-    if verdict is None:  # otherwise None would count as "not supported" on HoVer
+    """HoVer only says SUPPORTED or NOT_SUPPORTED, so "refuted" and "doesn't say"
+    both count as not supported. A run that gave no verdict is wrong, whatever
+    the label."""
+    if verdict is None:  # otherwise None would count as "not supported"
         return False
-    if item["source"] == "hover":
-        return (verdict == "supported") == (item["label"] == "SUPPORTED")
-    if item["source"] == "fever":
-        return verdict == FEVER[item["label"]]
-    return verdict == item["label"]
+    return (verdict == "supported") == (item["label"] == "SUPPORTED")
 
 
 def run_one(method, item):
@@ -189,11 +180,7 @@ def run_method(method, items, out_dir, workers):
 
 
 def group_of(item):
-    if item["source"] == "hover":
-        return f"HoVer, {item['hops']} articles"
-    if item["source"] == "fever":
-        return "FEVER"
-    return "Your claims"
+    return f"HoVer, {item['hops']} articles"
 
 
 def report(items, results_by_method, out_dir=None):
@@ -212,15 +199,13 @@ def report(items, results_by_method, out_dir=None):
                     if group == "All" or group_of(item) == group]
             row += f"{sum(r['correct'] for r in rows):>6}/{len(rows):<5}"
         say(row)
-    if any(item["source"] == "hover" for item in items):
-        say("")  # the same count, split by the dataset's label
-        for label, name in (("SUPPORTED", "HoVer, supported"), ("NOT_SUPPORTED", "HoVer, not supported")):
-            row = f"{name:22}"
-            for method in methods:
-                rows = [r for item, r in zip(items, results_by_method[method])
-                        if item["source"] == "hover" and item["label"] == label]
-                row += f"{sum(r['correct'] for r in rows):>6}/{len(rows):<5}"
-            say(row)
+    say("")  # the same count, split by the dataset's label
+    for label, name in (("SUPPORTED", "HoVer, supported"), ("NOT_SUPPORTED", "HoVer, not supported")):
+        row = f"{name:22}"
+        for method in methods:
+            rows = [r for item, r in zip(items, results_by_method[method]) if item["label"] == label]
+            row += f"{sum(r['correct'] for r in rows):>6}/{len(rows):<5}"
+        say(row)
 
     say("\nAverage per claim:\n")
     # Tokens and cost only once your loop counts tokens (extra credit, step 3b), and then only

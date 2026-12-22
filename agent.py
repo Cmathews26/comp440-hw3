@@ -170,8 +170,6 @@ def finish(claim, verdict, evidence, explanation, trace, steps, tokens=None):
     tokens the model's replies used (extra credit, step 3b) passes them last,
     as {"input": ..., "output": ...}; then the result also holds them and what
     they cost."""
-    if isinstance(steps, dict):  # a loop written before Nov 12 passed tokens, then steps
-        steps, tokens = tokens, steps
     result = {
         "claim": claim, "verdict": verdict, "evidence": evidence,
         "explanation": explanation, "trace": trace,
@@ -203,8 +201,7 @@ def which_loop():
     """From runs/part1/loop-check.txt, which check_loop.py writes: "yours" while its first line
     says the loop in my_loop.py passed; "reference" while there is no such file, because the loop
     has never passed (Part 0, which the reference loop runs); "not passed" for any other file: the
-    loop passed once and a later check found a rule broken, or the file is an old record of a
-    choice to keep the reference loop, which the homework no longer offers."""
+    loop passed once and a later check found a rule broken."""
     try:
         lines = LOOP_CHECK.read_text().splitlines()
     except FileNotFoundError:

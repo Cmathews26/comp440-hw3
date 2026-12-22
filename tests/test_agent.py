@@ -343,29 +343,22 @@ def test_evaluate_counts_the_hard_stop_as_no_verdict(monkeypatch, tmp_path, caps
     assert row["verdict"] is None and row["explanation"] == agent.TOO_MANY_ASKS.format(n=46)
 
 
-def test_scoring_hover_and_fever():
-    hover_true = {"source": "hover", "label": "SUPPORTED"}
-    hover_false = {"source": "hover", "label": "NOT_SUPPORTED"}
-    fever_nei = {"source": "fever", "label": "NOT ENOUGH INFO"}
+def test_scoring():
+    hover_true = {"source": "hover", "label": "SUPPORTED", "hops": 2}
+    hover_false = {"source": "hover", "label": "NOT_SUPPORTED", "hops": 3}
     assert evaluate.is_correct(hover_true, "supported")
+    assert not evaluate.is_correct(hover_true, "refuted")
+    assert not evaluate.is_correct(hover_true, "doesn't say")
     assert evaluate.is_correct(hover_false, "refuted")
     assert evaluate.is_correct(hover_false, "doesn't say")
-    assert not evaluate.is_correct(hover_true, None)
-    assert evaluate.is_correct(fever_nei, "doesn't say")
-    assert not evaluate.is_correct(fever_nei, "refuted")
-    mine = {"source": "mine", "label": "refuted"}
-    assert evaluate.is_correct(mine, "refuted")
-    assert not evaluate.is_correct(mine, "doesn't say")
-    assert evaluate.group_of(mine) == "Your claims"
-    assert evaluate.group_of(fever_nei) == "FEVER"
+    assert not evaluate.is_correct(hover_false, "supported")
+    assert evaluate.group_of(hover_true) == "HoVer, 2 articles"
+    assert evaluate.group_of(hover_false) == "HoVer, 3 articles"
 
 
 def test_no_verdict_is_always_wrong():
     for label in ["SUPPORTED", "NOT_SUPPORTED"]:
         assert not evaluate.is_correct({"source": "hover", "label": label}, None)
-    for label in ["SUPPORTS", "REFUTES", "NOT ENOUGH INFO"]:
-        assert not evaluate.is_correct({"source": "fever", "label": label}, None)
-    assert not evaluate.is_correct({"source": "mine", "label": "doesn't say"}, None)
 
 
 def test_sections_and_read(monkeypatch):

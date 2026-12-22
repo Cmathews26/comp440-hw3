@@ -40,24 +40,22 @@ HOVER = [
     {"id": "h5", "claim": "Lambda and Mu share the occupation of singer.", "source": "hover",
      "label": "SUPPORTED", "hops": 3, "articles": ["Lambda", "Mu", "Nu"]},
 ]
-MINE = [
-    {"id": "mine-1", "claim": "Macalester College is in Saint Paul.", "source": "mine", "label": "supported"},
-    {"id": "mine-2", "claim": "Macalester College was founded in 1990.", "source": "mine", "label": "refuted"},
-]
-BY_ID = {i["id"]: i for i in HOVER + MINE}
+BY_ID = {i["id"]: i for i in HOVER}
 
 PARIS = ("Page: Alpha Person\n\nAlpha Person (born 3 May 1950) is a French painter.\n"
          "She was born in Paris and   lives in \u201cLyon\u201d today.\n\nSections: Early life, Work")
 
 
 def result(method, item_id, verdict, steps=0, tin=100, tout=10, seconds=1.0, cost=0.0001,
-           trace=None, evidence=None, error=False, explanation="Because."):
+           trace=None, evidence=None, error=False, explanation="Because.", max_steps=12):
     item = BY_ID[item_id]
     row = {"claim": item["claim"], "verdict": verdict, "evidence": evidence or [],
            "explanation": explanation, "trace": trace or [], "steps": steps,
            "tokens": {"input": tin, "output": tout}, "cost_usd": cost,
            "id": item_id, "method": method, "seconds": seconds,
            "correct": evaluate.is_correct(item, verdict)}
+    if method == "agent" and max_steps:  # evaluate.py saves the limit with each of the agent's results
+        row["max_steps"] = max_steps
     if error:
         row.update(error=True, verdict=None, correct=False, explanation="error: Wikipedia said no")
     return row
@@ -108,9 +106,9 @@ def write_jsonl(path, rows):
 @pytest.fixture
 def repo(tmp_path):
     write_jsonl(tmp_path / "data" / "claims.jsonl", HOVER)
-    write_jsonl(tmp_path / "data" / "my-claims.jsonl", MINE)
     for method, rows in full_rows().items():
         write_jsonl(tmp_path / "runs" / "part2" / f"{method}.jsonl", rows)
+    (tmp_path / "runs" / "part2" / "report.txt").write_text("the two tables\n")  # a finished run
     return tmp_path
 
 
@@ -205,19 +203,6 @@ def test_numbers_equal_evaluate_report(repo, counting):
     assert words.count("A verdict matches the dataset's label when the two agree.") == 1  # behind a click
     assert re.search(r'<details class="more"><summary>How matches are counted</summary>', page)
     assert html.escape(printed.strip("\n"), quote=True) in page
-
-
-def test_report_of_own_claims_groups_them(repo):
-    rows = {"agent": [result("agent", "mine-1", "supported"), result("agent", "mine-2", "doesn't say")]}
-    write_jsonl(repo / "runs" / "part3" / "before" / "agent.jsonl", rows["agent"])
-    run = R.get_run(repo, repo / "runs" / "part3" / "before", "runs/part3/before")
-    printed = report_of(MINE, rows)
-    assert "Your claims" in printed and R.group_names(run) == ["Your claims"]
-    st = R.stats(run, "agent")
-    assert (st["correct"], st["n"]) == (1, 2)
-    assert run.file == ("data/my-claims.jsonl", 2)
-    words = text_of(get(repo, "/results/run?dir=runs/part3/before")[2])
-    assert "1 of 2" in words and "Your claims" in words
 
 
 # ------------------------------------------------------------------ the claims table
@@ -747,12 +732,6 @@ def test_by_label_rows_on_the_page(repo):
                                                 for m in run.methods))
     assert "HoVer, supported" in words and "HoVer, not supported" in words
     assert re.sub(r" \([^)]*\)", "", words.split("HoVer, supported", 1)[1]).strip().startswith(cells)
-    # A run of your own claims has no such rows, and says "your verdict".
-    write_jsonl(repo / "runs" / "part3" / "before" / "agent.jsonl",
-                [result("agent", "mine-1", "supported"), result("agent", "mine-2", "supported")])
-    words = text_of(get(repo, "/results/run?dir=runs/part3/before")[2])
-    assert "HoVer, supported" not in words
-    assert "matched your verdict" in words and "the dataset's label" not in words
 
 
 def test_part2_failures_are_numbered_in_the_order_of_the_evaluation_file(repo):
@@ -768,7 +747,7 @@ def test_part2_failures_are_numbered_in_the_order_of_the_evaluation_file(repo):
     (folder / "run.json").write_text(json.dumps({"claims": "data/eval.jsonl"}) + "\n")
     page = get(repo, "/results/run?dir=runs/part2&r_agent=unmatched")[2]
     words = text_of(page)
-    assert "does not match the dataset's label (any reason)" in words and "your verdict" not in words
+    assert "does not match the dataset's label (any reason)" in words
     assert "Order of the claims file" in words
     rows = re.findall(r'<tr id="row-([^"]+)"><td class="num" title="Line (\d+) of the claims file">(\d+)</td>', page)
     assert rows == [("h4", "1", "1"), ("h1", "3", "2"), ("h3", "4", "3"), ("h5", "5", "4")]
@@ -777,9 +756,7 @@ def test_part2_failures_are_numbered_in_the_order_of_the_evaluation_file(repo):
 
 def test_finished_means_report_txt(repo):
     folder = repo / "runs" / "part2"
-    words = text_of(get(repo, "/results/run?dir=runs/part2")[2])
-    assert "has not finished" not in words  # made before run.json: every claim has a result
-    (folder / "run.json").write_text(json.dumps({"claims": "data/claims.jsonl"}))
+    (folder / "report.txt").unlink()
     words = text_of(get(repo, "/results/run?dir=runs/part2")[2])
     assert "This run has not finished." in words and "no report.txt yet" in words
     assert "not finished" in text_of(get(repo, "/results/")[2])
@@ -815,9 +792,6 @@ def test_the_dataset_articles_and_which_the_agent_read(repo):
     words = text_of(get(repo, "/results/claim?dir=runs/part2&id=h2")[2])
     for title in ("Beta Writer", "Gamma (novel)"):
         assert f"{title} (opens in a new tab): the agent did not read it." in words
-    write_jsonl(repo / "runs" / "part3" / "before" / "agent.jsonl", [result("agent", "mine-1", "supported")])
-    words = text_of(get(repo, "/results/claim?dir=runs/part3/before&id=mine-1")[2])
-    assert "The dataset lists" not in words and "Your verdict is supported. This is one of your own claims." in words
 
 
 def test_an_article_title_with_an_html_code_shows_plainly():
@@ -904,9 +878,6 @@ def test_marks_are_said_in_words(repo):
     words = text_of(get(repo, "/results/claim?dir=runs/part2&id=h4")[2])
     assert "✗ The verdict is supported, which does not match the dataset's label." in words
     assert "✓ The verdict is doesn't say, which matches the dataset's label." in words
-    write_jsonl(repo / "runs" / "part3" / "before" / "agent.jsonl", [result("agent", "mine-1", "refuted")])
-    words = text_of(get(repo, "/results/claim?dir=runs/part3/before&id=mine-1")[2])
-    assert "✗ The verdict is refuted, which does not match your verdict." in words
 
 
 def test_numbers_into_a_trace_are_entries_and_counts_are_lookups(repo):
@@ -934,28 +905,24 @@ def test_numbers_into_a_trace_are_entries_and_counts_are_lookups(repo):
 
 
 def test_the_limit_of_lookups_comes_from_the_run(repo, monkeypatch):
-    # runs/part2 was made with the limit at 12: h3's trace shows "You have used all 12 steps".
+    # runs/part2 was made with the limit at 12, which each of the agent's results holds.
     # The student has since set MAX_STEPS to 8 in agent.py.
     monkeypatch.setattr(R.RULES, "max_steps", lambda: 8)
     words = text_of(get(repo, "/results/run?dir=runs/part2")[2])
     assert "The agent used all 12 lookups on 1 claim." in words
     assert "Only claims where the agent used all 12 lookups" in words
     assert shown_ids(get(repo, "/results/run?dir=runs/part2&used_all=1")[2]) == ["h3"]  # not h4 (7 lookups)
-    # A run made under the new limit shows it in its own trace.
-    after = [result("agent", "h1", "supported", steps=8,
-                    trace=[{"tool": "read", "input": {"title": "Delta"}, "result": "Page: Delta\n\nx"}] * 8
-                    + [{"tool": "search", "input": {"query": "q"},
-                        "result": "You have used all 8 steps. Call answer() now."}]),
-             result("agent", "h2", "refuted", steps=3)]
+    # A run made under the new limit holds the new limit.
+    after = [result("agent", "h1", "supported", steps=8, max_steps=8,
+                    trace=[{"tool": "read", "input": {"title": "Delta"}, "result": "Page: Delta\n\nx"}] * 8),
+             result("agent", "h2", "refuted", steps=3, max_steps=8)]
     write_jsonl(repo / "runs" / "part3" / "after-eval" / "agent.jsonl", after)
     assert "used all 8 lookups" in text_of(get(repo, "/results/run?dir=runs/part3/after-eval")[2])
     words = text_of(get(repo, "/results/compare?a=runs/part2&b=runs/part3/after-eval")[2])
     assert "A was made with a limit of 12 lookups per claim, and B with a limit of 8." in words
-    # No result shows a limit: agent.py's is used, unless a result used more lookups than that.
-    write_jsonl(repo / "runs" / "b" / "agent.jsonl", [result("agent", "h1", "supported", steps=3)])
+    # No result shows a limit: agent.py's is used.
+    write_jsonl(repo / "runs" / "b" / "agent.jsonl", [result("agent", "h1", "supported", steps=3, max_steps=None)])
     assert "used all 8 lookups" in text_of(get(repo, "/results/run?dir=runs/b")[2])
-    write_jsonl(repo / "runs" / "c" / "agent.jsonl", [result("agent", "h1", "supported", steps=10)])
-    assert "used all 10 lookups" in text_of(get(repo, "/results/run?dir=runs/c")[2])
     assert "A was made with a limit" not in text_of(get(repo, "/results/compare?a=runs/b&b=runs/part3/after-eval")[2])
 
 

@@ -132,17 +132,10 @@ def _import_evaluate():
             dotenv.load_dotenv = real
 
 
-FEVER = {"SUPPORTS": "supported", "REFUTES": "refuted", "NOT ENOUGH INFO": "doesn't say"}
-
-
 def _is_correct(item, verdict):  # a copy of evaluate.is_correct, used only if it cannot load
     if verdict is None:
         return False
-    if item["source"] == "hover":
-        return (verdict == "supported") == (item["label"] == "SUPPORTED")
-    if item["source"] == "fever":
-        return verdict == FEVER[item["label"]]
-    return verdict == item["label"]
+    return (verdict == "supported") == (item["label"] == "SUPPORTED")
 
 
 def _counts_tokens(path):  # a copy of agent.counts_tokens
@@ -154,11 +147,7 @@ def _counts_tokens(path):  # a copy of agent.counts_tokens
 
 
 def _group_of(item):  # a copy of evaluate.group_of
-    if item["source"] == "hover":
-        return f"HoVer, {item['hops']} articles"
-    if item["source"] == "fever":
-        return "FEVER"
-    return "Your claims"
+    return f"HoVer, {item['hops']} articles"
 
 
 RULES = Rules()
@@ -430,15 +419,11 @@ def named_claims_file(repo: Path, folder: Path) -> tuple[Path, str] | None:
 # ------------------------------------------------------------------ what one claim's label means
 
 def label_text(item: dict) -> str:
-    """The label as the pages show it: supported / not supported for HoVer."""
-    label, source = item.get("label"), item.get("source")
+    """The label as the pages show it: supported / not supported."""
+    label = item.get("label")
     if label is None:
         return "not known"
-    if source == "hover":
-        return "supported" if label == "SUPPORTED" else "not supported"
-    if source == "fever":
-        return FEVER.get(label, str(label))
-    return str(label)
+    return "supported" if label == "SUPPORTED" else "not supported"
 
 
 def hops_text(item: dict) -> str:
@@ -459,27 +444,16 @@ def outcome(row: dict | None) -> str:
 
 def run_limit(agent_rows: list) -> tuple[int, list]:
     """The limit of lookups the agent's results were made under, and every limit they show.
-    evaluate.py saves the limit with each of the agent's results ("max_steps"). In results saved
-    before it did, a loop's "You have used all 12 steps" entry carries the number, so a run made
+    evaluate.py saves the limit with each of the agent's results ("max_steps"), so a run made
     before a student changed MAX_STEPS keeps its own limit. When no result shows one, the limit is
-    agent.py's as it is now, unless a result used more lookups than that (then the limit was at
-    least as many as the most any result used). That last guess holds only for loops that warned
-    the model at the limit, as every loop did before November 14; a loop that does not warn can
-    pass its limit within one reply, but its results carry the limit."""
+    agent.py's as it is now."""
     shown: dict[int, int] = {}
     for r in agent_rows:
         if isinstance(r.get("max_steps"), int) and not isinstance(r.get("max_steps"), bool):
             shown[r["max_steps"]] = shown.get(r["max_steps"], 0) + 1
-            continue
-        for c in r["trace"]:
-            m = OUT_OF_STEPS.search(c["result"])
-            if m:
-                shown[int(m.group(1))] = shown.get(int(m.group(1)), 0) + 1
     if shown:
         return max(shown, key=lambda n: (shown[n], n)), sorted(shown)
-    now = RULES.max_steps()
-    most = max((r["steps"] for r in agent_rows), default=0)
-    return max(now, most), []
+    return RULES.max_steps(), []
 
 
 def used_all_steps(row: dict, max_steps: int) -> bool:
@@ -576,15 +550,8 @@ class Run:
         return self.file[1] if self.file else None
 
     def finished(self) -> bool:
-        """evaluate.py saves report.txt only when every claim has a saved result. A run made
-        before it did that (no run.json either) counts as finished when every method has every
-        claim of its claims file."""
-        if (self.path / "report.txt").is_file():
-            return True
-        if (self.path / "run.json").is_file() or not self.methods:
-            return False
-        total = self.total() or len(self.ids)
-        return all(len(self.rows[m]) >= total for m in self.methods)
+        """evaluate.py saves report.txt only when every claim has a saved result."""
+        return (self.path / "report.txt").is_file()
 
     def recently_changed(self, seconds=120) -> bool:
         return time.time() - self.mtime < seconds

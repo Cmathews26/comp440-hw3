@@ -118,7 +118,7 @@ When the viewer also has `respond(...)`, which adds a headers dict, the page use
 `/results/open` is a real redirect. Without `viewer/`, `/results` says in one sentence that the
 viewer isn't installed. A step whose `files` exist under `runs/` links to
 `/results/open?path=<the newest such file of its first files entry that has one>`; there is no
-link for files elsewhere (`.env`, `data/my-claims.jsonl`). A step with `hide_results = true` (1e,
+link for files elsewhere (`.env`, `my_loop.py`). A step with `hide_results = true` (1e,
 which asks the student not to look at the full run's results yet) gets no such link, and its
 record lists no files under `runs/`; the "Results" link in the header stays.
 
@@ -204,9 +204,8 @@ question, table and pasted block in that section. A key the page doesn't know is
 note in the terminal.
 
 A step's `summary` (a sentence or two on what the step is) shows under its title, open or closed,
-and opens its Claude session's prompt. A step has no `goal` any more; one in an older steps file
-is ignored, with a note. Every step opens the same way: any text of its instruction section that
-comes before the first bold label (the repeated summary left out), then Tasks (its checkpoints and
+and opens its Claude session's prompt. Every step opens the same way: any text of its instruction
+section that comes before the first bold label (the repeated summary left out), then Tasks (its checkpoints and
 write-up questions, numbered for a step with `setup = true`), then every labeled part of the
 section (Words in this step, Actions, Write-up, Hint, and any other label) folded, each opened with
 a click. A task's or a question's text may hold `code` spans and

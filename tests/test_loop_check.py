@@ -34,10 +34,10 @@ import check_loop  # noqa: E402
 import evaluate  # noqa: E402
 import wiki  # noqa: E402
 
-# A loop as it was written before the parts in loop_parts.py: straight against the Claude API, for
-# the six rules of November 13 (it checks quotes, warns the model at the limit, reminds it, and
-# stops on a refusal). Students who started step 1a before it changed wrote loops like it, and it
-# must still pass, so most of the broken loops below are made by editing it.
+# A loop written without the parts in loop_parts.py: straight against the Claude API. It does more
+# than the rules ask (it checks quotes, warns the model at the limit, reminds it, and stops on a
+# refusal). A student may write such a loop by hand, and it must pass, so most of the broken loops
+# below are made by editing it.
 REFERENCE = '''"""The reference loop. The homework uses it in Part 0, before your own loop, in
 my_loop.py, has passed the check (uv run python check_loop.py), and not after.
 
@@ -1682,10 +1682,10 @@ def test_the_check_of_quotes_is_a_part_a_loop_may_add(tmp_path):
     assert run.result["verdict"] == "doesn't say" and len(run.requests) == 3
 
 
-def test_a_loop_written_before_the_parts_still_passes_in_the_new_my_loop(tmp_path):
-    """A student who started 1a before it changed wrote Python against the old starter file. Their
-    loop, below the line of the new my_loop.py, must still pass: the new file imports every name
-    the old one did, and keeps every set-up line."""
+def test_a_loop_written_without_the_parts_passes_in_my_loop(tmp_path):
+    """A student may write their loop's Python by hand, straight against the Claude API. Such a
+    loop, below the line of my_loop.py, must pass: the file imports every name it uses, and has
+    every set-up line."""
     skeleton = (ROOT / "my_loop.py").read_text()
     marker = '    raise NotImplementedError("The loop is not written yet: see step 1a.")\n'
     assert skeleton.count(marker) == 1
@@ -1726,13 +1726,6 @@ def test_a_loop_that_counts_tokens_gets_the_token_line_and_turns_on_cost(tmp_pat
     # Without the count again, the loop still passes, and tokens and cost are hidden again.
     a_loop(tmp_path, REFERENCE, monkeypatch)
     assert check_loop.main([]) == 0 and not agent.counts_tokens()
-
-
-def test_a_loop_written_with_the_old_order_of_finish_still_counts(tmp_path):
-    """Before Nov 12, finish() took tokens, then steps. A loop written then still passes."""
-    old = COUNTING.replace("trace, steps, tokens)", "trace, tokens, steps)")
-    assert check_loop.check(a_loop(tmp_path, old)) == [None] * 6
-    assert agent.finish("c", None, [], "x", [], {"input": 2, "output": 1}, 3)["steps"] == 3
 
 
 TOKEN_BROKEN = {

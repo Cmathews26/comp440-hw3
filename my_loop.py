@@ -19,8 +19,8 @@ runs on this loop and no other: the runs of 1c and later need it to pass.
 
 import anthropic
 
-# The names below include every one the file had before the parts, so that a loop written
-# then still runs.
+# Your loop does not need every name below. Some are for a loop that does more than the rules
+# ask, and some are for Python you write yourself, without the parts.
 from agent import (ACCEPTED, DECLINED, INSTRUCTIONS, MAX_REJECTED, MAX_STEPS, MODEL, NO_ANSWER,
                    OUT_OF_STEPS, RAN_OUT, REJECTED, REJECTED_TOO_OFTEN, REMINDED, REMINDER,
                    TOOLS, answer_problem, clean_answer, finish, run_tool)
