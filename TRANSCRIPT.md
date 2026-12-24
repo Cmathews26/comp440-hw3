@@ -228,7 +228,7 @@ The other way is to use the 0b command the page shows. Paste it into a terminal 
 <!-- transcript-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b | 2026-12-24T20:33:59.278Z -->
 ## Session `75a9e1ee` — 2026-12-24 20:33:59
 
-*6 user turns. Tool output shortened; reasoning omitted.*
+*9 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0b.
@@ -446,6 +446,254 @@ The run is saved in runs/part0/agent-1798144995.json.
 
 Next, read the trace above one entry at a time. "Open these results" under 0d on the homework page shows each lookup in full, and under "Quoted evidence" it shows whether each quote appears word for word in something the agent read. Then type your answers to this step's three questions in WRITEUP.md, in your editor. You don't need to reply here, but you can ask me about anything in the trace you want explained.
 
+**User:**
+I stopped the homework page on purpose. Don't ask me to start it: it must stay stopped until the last step of the file below. Run `git fetch https://github.com/shilad/comp440-hw3.git main`, then `git show FETCH_HEAD:UPDATE.md`. That file is my instructor's current procedure for updating this homework. Follow it exactly, as if I had typed it.
+
+**Claude:**
+This fetches the latest version of the homework from the instructor's GitHub repository, without changing your files, and then prints its UPDATE.md.
+
+- 🔧 `Bash` — git fetch https://github.com/shilad/comp440-hw3.git main
+
+  ```
+  From https://github.com/shilad/comp440-hw3
+   * branch            main       -> FETCH_HEAD
+  ```
+
+- 🔧 `Bash` — git show FETCH_HEAD:UPDATE.md
+
+  ```
+  # Updating the homework by hand
+  
+  Version of November 16, 2026.
+  
+  Claude reads this file from the class repository, with `git show upstream/main:UPDATE.md`, when the
+  Update button on the homework page fails. The copy of this file in your own homework folder may be
+  old, so Claude reads the one in the class repository instead.
+  
+  You do not need to read this file. To update by hand, stop the homework page (press Ctrl-C in the
+  terminal where it runs), run `claude` in your homework folder, and say "update my homework".
+  
+  For Claude: Everything below the line is written in the student's own words, as a request. Follow
+  ... (32 more lines)
+  ```
+
+I've read the procedure. Before I change anything, I'll run its first two read-only checks and confirm where `upstream` points.
+
+- 🔧 `Read` — /Users/colinmathews/comp440-hw3/.workbench/server.json
+
+  ```
+  1	{"port": 8450}
+  ```
+
+- 🔧 `Bash` — git remote -v
+
+  ```
+  origin	https://github.com/Cmathews26/comp440-hw3.git (fetch)
+  origin	https://github.com/Cmathews26/comp440-hw3.git (push)
+  upstream	https://github.com/shilad/comp440-hw3.git (fetch)
+  upstream	https://github.com/shilad/comp440-hw3.git (push)
+  ```
+
+- 🔧 `Bash` — git status
+
+  ```
+  On branch main
+  Your branch is up to date with 'origin/main'.
+  
+  Changes not staged for commit:
+    (use "git add <file>..." to update what will be committed)
+    (use "git restore <file>..." to discard changes in working directory)
+  	modified:   WRITEUP.md
+  
+  no changes added to commit (use "git add" and/or "git commit -a")
+  ```
+
+- 🔧 `Bash` — curl -s http://127.0.0.1:8450/api/ping
+
+  ```
+  (error) Exit code 7
+  ```
+
+Here is what the checks printed.
+
+Step 1, the page check. `.workbench/server.json` says port 8450, and `curl -s http://127.0.0.1:8450/api/ping` got no answer (exit code 7, meaning nothing is listening there). So the page is stopped.
+
+`git remote -v`:
+```
+origin	https://github.com/Cmathews26/comp440-hw3.git (fetch)
+origin	https://github.com/Cmathews26/comp440-hw3.git (push)
+upstream	https://github.com/shilad/comp440-hw3.git (fetch)
+upstream	https://github.com/shilad/comp440-hw3.git (push)
+```
+`upstream` is the same repository you had me fetch from.
+
+Step 2, `git status`:
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   WRITEUP.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+No merge is in progress. One file is modified: WRITEUP.md.
+
+There is a problem before we go on. The procedure needs two commits: "Save work before update" in step 2, and `git merge --continue` in step 8. This session's setup says I must never run `git commit` or anything that writes history, and such calls are refused. So I can't do those two parts myself. You could run them by typing `! <command>` here, or we could stop now. If you stop, nothing has changed yet.
+
+Do you want to save WRITEUP.md (step 2's question), knowing that you would have to run the commit yourself?
+
+**User:**
+You can run the commit to follow the instructors message
+
+**Claude:**
+I'll run step 2's key check first. It prints only the names of changed files that hold something like an API key.
+
+- 🔧 `Bash` — git diff --name-only -G "[key removed]"
+
+  ```
+  (Bash completed with no output)
+  ```
+
+The key check printed nothing. No changed file holds anything like an API key, so it is safe to commit WRITEUP.md.
+
+I still can't run the commit myself, even with your OK. This session's setup forbids me to run `git commit`, and your permission doesn't change that. You can run it yourself. Type these two lines here, one at a time:
+
+```
+! git add -u
+! git commit -m "Save work before update"
+```
+
+`git add -u` stages only files git already tracks, here WRITEUP.md. Untracked files stay as they are.
+
+Tell me when the commit is done, and I'll go on with step 3 (making the `before-merge` branch). Step 8 has the same limit: you will run `git merge --continue` yourself too.
+
+That command had a typo: `git commit add -u` asked git to commit a file named "add", which doesn't exist. Git stopped with the error and changed nothing.
+
+Run these two commands, one at a time:
+
+```
+! git add -u
+! git commit -m "Save work before update"
+```
+
+Tell me when both are done.
+
+That's the same command again, so it failed the same way and changed nothing. `commit` and `add` are two separate git commands, so they have to go on two separate lines.
+
+First type this and press Enter:
+
+```
+! git add -u
+```
+
+Then type this and press Enter:
+
+```
+! git commit -m "Save work before update"
+```
+
+Tell me when both are done.
+
+That worked: WRITEUP.md is staged now. Git prints nothing when `add` succeeds.
+
+Now type this and press Enter:
+
+```
+! git commit -m "Save work before update"
+```
+
+Tell me when it's done.
+
+The commit worked (`b9969c8`). Next is step 3: making a branch named `before-merge` that marks your copy as it is now. I'll check first whether that name is taken.
+
+- 🔧 `Bash` — git branch --list "before-merge*"
+
+  ```
+  (Bash completed with no output)
+  ```
+
+- 🔧 `Bash` — git branch before-merge
+
+  ```
+  (Bash completed with no output)
+  ```
+
+- 🔧 `Bash` — git fetch upstream
+
+  ```
+  (Bash completed with no output)
+  ```
+
+- 🔧 `Bash` — git log --oneline HEAD..upstream/main
+
+  ```
+  (Bash completed with no output)
+  ```
+
+- 🔧 `Bash` — git grep -n -E "^(<<<<<<<|>>>>>>>)"
+
+  ```
+  (Bash completed with no output)
+  ```
+
+- 🔧 `Bash` — git log --merges -1 --grep="Take the class repository's updates" --format="%h %p"
+
+  ```
+  (Bash completed with no output)
+  ```
+
+That command printed nothing too. Your copy has no merge named "Take the class repository's updates".
+
+So the procedure doesn't cover what we found:
+
+- Step 4 says every update from the class repository is already in your copy.
+- But no earlier update merge exists to compare WRITEUP.md against in step 6.
+
+This most likely means the class repository has had no changes since you made your copy. In that case there is nothing to merge and no answers to move. The procedure says to stop when a step fails, so I've stopped here and changed nothing else.
+
+Where things stand:
+
+- Your WRITEUP.md is saved in commit `b9969c8`.
+- The branch `before-merge` marks your copy as it is now. If something looks wrong later, stop and ask in #comp440-f26 before doing more work.
+- No merge was started, and no other files changed.
+
+You can now start the homework page again with `uv run python -m workbench` in its terminal. After that, step 0d is still open: type your three answers in WRITEUP.md, in your editor.
+
+**User:**
+Start step 1a. Read .workbench/1a.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Read` — /Users/colinmathews/comp440-hw3/.workbench/1a.md
+
+  ```
+  253	# This session: one step of the assignment
+  254	
+  255	You help with one step, and only this one: 1a, "Design the loop", in Part 1 (How the agent works).
+  256	What this step is, as the page says it under the step's title: In this step you design the agent's loop. You write an outline of its logic in plain words, and Claude translates your outline int...
+  257	This step takes about 45 minutes, as the page says. Say so if the student asks.
+  258	The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  259	each with its own Claude Code session, and this step's instructions, which say:
+  260	
+  261	<step-instructions>
+  262	In this step you design the agent's loop. You write an outline of its logic in plain words, and Claude
+  263	translates your outline into Python. The loop asks the model for lookups, runs the lookups it chooses,
+  264	sends back what they return, and stops.
+  ... (366 more lines)
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 1a status "Waiting for your outline in WRITEUP.md"
+
+  ```
+  The page now says: Waiting for your outline in WRITEUP.md
+  ```
+
+I'm now on step 1a.
+
+In this step you design the agent's loop. You write an outline of its logic in plain words, and I translate that outline into Python in my_loop.py. The first task is your outline: read the Background on the homework page, then write the outline in the code block under 1a in WRITEUP.md, in your editor. When it's written, ask me to translate your outline.
+
 <!-- end-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b -->
 
 # 0c. Give it one search
@@ -455,6 +703,10 @@ This step was done in the conversation under 0b, session `75a9e1ee`, from the me
 # 0d. Run the agent and read its trace
 
 This step was done in the conversation under 0b, session `75a9e1ee`, from the message “Start step 0d.”
+
+# 1a. Design the loop
+
+This step was done in the conversation under 0b, session `75a9e1ee`, from the message “Start step 1a.”
 
 # Other Claude sessions in this folder
 

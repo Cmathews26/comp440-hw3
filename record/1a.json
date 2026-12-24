@@ -1,0 +1,49 @@
+{
+  "step": "1a",
+  "title": "Design the loop",
+  "session_id": null,
+  "conversations": [
+    "75a9e1ee-5c9a-486d-a505-962ef123d50b"
+  ],
+  "complete": false,
+  "checkpoints": [
+    {
+      "text": "Your outline is in WRITEUP.md",
+      "reached": false
+    },
+    {
+      "text": "Your loop in my_loop.py passes every rule of the check",
+      "reached": false
+    },
+    {
+      "text": "Your answers are in WRITEUP.md",
+      "reached": false
+    }
+  ],
+  "answers": [
+    {
+      "question": "Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.",
+      "answer": "",
+      "written_by": null
+    },
+    {
+      "question": "List each thing your loop remembers from one turn to the next, and say what would go wrong without it.",
+      "answer": "",
+      "written_by": null
+    },
+    {
+      "question": "Now open `reference_loop.py` and compare it with your loop. Describe one difference in the code, and how it changes what the agent does.",
+      "answer": "",
+      "written_by": null
+    }
+  ],
+  "record": [],
+  "told_the_page": [
+    {
+      "time": "2026-12-24T13:05:06-08:00",
+      "kind": "status",
+      "text": "Waiting for your outline in WRITEUP.md"
+    }
+  ],
+  "turns": 1
+}
