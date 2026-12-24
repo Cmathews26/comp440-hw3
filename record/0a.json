@@ -1,0 +1,165 @@
+{
+  "step": "0a",
+  "title": "Get your copy running",
+  "session_id": null,
+  "conversations": [
+    "9867f992-05f0-46ee-8369-633cf727d11c"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your .env is copied from .env.example and filled in",
+      "reached": true
+    },
+    {
+      "text": "Your name is after Name: at the top of WRITEUP.md",
+      "reached": true
+    },
+    {
+      "text": "This step's Claude session is started",
+      "reached": true
+    },
+    {
+      "text": "The set-up check says everything is ready",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Name",
+      "answer": "Colin Mathews",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "mark",
+      "reached": [
+        "Your name is after Name: at the top of WRITEUP.md"
+      ],
+      "time": "2026-12-24T12:07:51-08:00"
+    },
+    {
+      "kind": "mark",
+      "reached": [
+        "Your .env is copied from .env.example and filled in",
+        "This step's Claude session is started"
+      ],
+      "time": "2026-12-24T12:12:25-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Run setup check",
+      "time": "2026-12-24T12:15:18-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check_setup.py",
+      "status": "error",
+      "file": null,
+      "time": "2026-12-24T12:15:21-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Run the check again",
+      "time": "2026-12-24T12:17:12-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check_setup.py",
+      "status": "error",
+      "file": null,
+      "time": "2026-12-24T12:17:14-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Yes",
+      "time": "2026-12-24T12:18:50-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran if",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T12:18:53-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "I need to reopen the page",
+      "time": "2026-12-24T12:28:41-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at README.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T12:28:44-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Run the check again",
+      "time": "2026-12-24T12:29:33-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran check_setup.py",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "The set-up check says everything is ready"
+      ],
+      "time": "2026-12-24T12:29:35-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Show the Name line in WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T12:29:39-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Paste its prompt?",
+      "time": "2026-12-24T12:31:35-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-24T12:14:28-08:00",
+      "kind": "checkpoint",
+      "n": 3,
+      "text": "This step's Claude session is started"
+    },
+    {
+      "time": "2026-12-24T12:14:28-08:00",
+      "kind": "status",
+      "text": "Waiting for .env and your name in WRITEUP.md"
+    },
+    {
+      "time": "2026-12-24T12:15:21-08:00",
+      "kind": "status",
+      "text": "Running the set-up check"
+    },
+    {
+      "time": "2026-12-24T12:15:29-08:00",
+      "kind": "status",
+      "text": "Waiting for you to fix the key in .env"
+    },
+    {
+      "time": "2026-12-24T12:17:14-08:00",
+      "kind": "status",
+      "text": "Running the set-up check again"
+    },
+    {
+      "time": "2026-12-24T12:29:35-08:00",
+      "kind": "status",
+      "text": "Running the set-up check again"
+    },
+    {
+      "time": "2026-12-24T12:29:41-08:00",
+      "kind": "status",
+      "text": "Step 0a is complete"
+    }
+  ],
+  "turns": 7
+}

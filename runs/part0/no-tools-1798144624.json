@@ -1,0 +1,15 @@
+{
+ "claim": "The composer of \"Persian Surgery Dervishes\" was born on June 24, 1935.",
+ "verdict": "doesn't say",
+ "evidence": [],
+ "explanation": "I can't confirm from memory that English Wikipedia has an article identifying the composer of \"Persian Surgery Dervishes\" or giving that composer's birth date, so I can't verify the claim.",
+ "trace": [],
+ "steps": 0,
+ "tokens": {
+  "input": 121,
+  "output": 545
+ },
+ "cost_usd": 0.000285,
+ "seconds": 3.4169681072235107,
+ "method": "no-tools"
+}

@@ -1,6 +1,6 @@
 # COMP 440 HW3 write-up
 
-Name:
+Name: Colin Mathews
 
 Type each answer after the `>` under its question. An answer can run over several lines, but a blank line
 ends it: to start a new paragraph, put a line with just `>` between the two. In a table, fill every cell
@@ -28,31 +28,31 @@ There is nothing to write for this step except your name, after `Name:` at the t
 
 What verdict did the model give (*supported*, *refuted* or *doesn't say*), and what reason did it give? Quote the lines of the output that show them.
 
->
+> doesn't say; "since the claim couldn't be confirmed from memory"
 
 ## 0c. Give it one search
 
 Which Wikipedia page did it read? Quote the line of the output that shows it.
 
->
+> "The provided Wikipedia text identifies Terry Riley as the composer of Persian Surgery Dervishes but does not mention his birth date, so the June 24, 1935 claim cannot be confirmed or refuted from it."
 
 Did that page have what is needed to check the claim? If not, why do you think the search led there?
 
->
+> It did not. The search most lilkely lead them there because it's the main page for Persian Surgery Dervishes. 
 
 ## 0d. Run the agent and read its trace
 
 In one or two sentences, how did the agent get from the claim to its verdict? Point to the trace entries by their numbers.
 
->
+> The agent started on the page for the album, then moved to Terry Riley's page after its first search yielded no results
 
 Which lookup would you have done differently, and how? If none, which one surprised you?
 
->
+> The fact that it wouldn't search for Terry Riley initially is surprising to me. 
 
 Describe Wikidata briefly. Why may it be important to this task?
 
->
+> Wikidata is Wikipedia information in a machine-readable format, which is important for this task becasue it allows the 
 
 # Part 1: How the agent works
 
