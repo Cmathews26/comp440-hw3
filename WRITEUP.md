@@ -52,7 +52,7 @@ Which lookup would you have done differently, and how? If none, which one surpri
 
 Describe Wikidata briefly. Why may it be important to this task?
 
-> Wikidata is Wikipedia information in a machine-readable format, which is important for this task becasue it allows the 
+> Wikidata is Wikipedia information in a machine-readable format, which is important for this task becasue it allows the agent to avoid the granularity of information on Wikipedia. 
 
 # Part 1: How the agent works
 
