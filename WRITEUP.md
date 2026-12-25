@@ -183,19 +183,19 @@ Fill in one row for each of the first five claims in your full run, in the order
 
 | # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
 |---|---|---|---|---|---|
-| 1 | Gregg Rolie and Rob Tyner, are not a keyboardist | Refuted | No | Partly | Quote confirms Rolie is a keyboardist, but nothing says Tyner is. The agent read the claim as "neither is," while the label shows "not both are." |
-| 2 | Patrick Mercer was suspended in April 2014 | Refuted | No | Partly | Quotes show Mercer resigned before any suspension took effect. That is true, but a strict reading that conflicts with the label. |
-| 3 | This man directed the film Eve's Leaves | Doesn't say | No | Partly | Quotes cover the directors and Demy's musicals, but nothing compares their actual musical counts. One quote came from a search snippet instead of a page the agent read. |
-| 4 | Queen Medb of Connacht made her invasion | Supported | Yes | Yes | Quotes cover both halves: Medb's war on Ulster and Scots being spoken in parts of Ulster. |
-| 5 | John McTiernan is the director of 1999 American heist film | Refuted | Yes | Yes | Quotes show the film's stars don't include Vonda N. McIntyre, which refutes the claim. The Boehmer detail went unchecked but didn't matter. |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
 
 Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
 
-> 3/5 matched the datasets label, and I didn't think that any of those fully had quoted evidence that supported the verdict. As I explained above, there are holes in each of the traces mentioned.
+>
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
-> It's probably not the best because it has no indicator of whether the agent reached the verdict in a proper manner. 
+>
 
 # Part 3 (extra credit): Why the agent fails, and one change
 
