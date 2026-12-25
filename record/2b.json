@@ -5,28 +5,28 @@
   "conversations": [
     "75a9e1ee-5c9a-486d-a505-962ef123d50b"
   ],
-  "complete": false,
+  "complete": true,
   "checkpoints": [
     {
       "text": "Your table and answers are in WRITEUP.md",
-      "reached": false
+      "reached": true
     }
   ],
   "answers": [
     {
       "question": "Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.",
-      "answer": "",
-      "written_by": null
+      "answer": "1 | Gregg Rolie and Rob Tyner | Refuted | No | Yes | The quote calls Rolie a keyboardist, which contradicts the claim.\n2 | Patrick Mercer was suspended | Refuted | No | Yes | The quote shows he resigned before any suspension began.\n4 | Queen Medb of Connacht | Supported | Yes | Yes | Quotes show the invasion of Ulster and Scots spoken there.\n5 | John McTiernan is the director | Refuted | Yes | Yes | The quoted cast list leaves out Vonda McIntyre.\n8 | Ian Hunter from Mott | Refuted | Yes | Partly | Birth dates are fine, but the quote only shows a dedication to George, so the missing wife is an absence rather than a contradiction.",
+      "written_by": "the student"
     },
     {
       "question": "Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?",
-      "answer": "",
-      "written_by": null
+      "answer": "3/5 matched, and 2 of those have quoted evidence that supports the verdict.",
+      "written_by": "the student"
     },
     {
       "question": "Is accuracy alone a good measure of this agent? Why or why not?",
-      "answer": "",
-      "written_by": null
+      "answer": "Probably not because accuracy doesn't include any indication of whether the agent reached its conclusion in the proper manner.",
+      "written_by": "the student"
     }
   ],
   "record": [
@@ -59,7 +59,36 @@
       "text": "Find the Eve's Leaves claim's line in the agent's results",
       "status": "ok",
       "file": null,
+      "reached": [
+        "Your table and answers are in WRITEUP.md"
+      ],
       "time": "2026-12-24T17:41:46-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "fixed it, check again",
+      "time": "2026-12-24T17:49:47-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Show the 2b section of WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T17:49:49-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Show the first eight claims' openings and verdicts in the agent's resu",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T17:49:54-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Show whether each of the first eight claims matched the dataset's labe",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T17:49:57-08:00"
     }
   ],
   "told_the_page": [
@@ -69,5 +98,5 @@
       "text": "Waiting for you to check the five claims' evidence"
     }
   ],
-  "turns": 3
+  "turns": 4
 }

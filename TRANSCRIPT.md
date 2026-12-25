@@ -228,7 +228,7 @@ The other way is to use the 0b command the page shows. Paste it into a terminal 
 <!-- transcript-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b | 2026-12-24T20:33:59.278Z -->
 ## Session `75a9e1ee` — 2026-12-24 20:33:59
 
-*39 user turns. Tool output shortened; reasoning omitted.*
+*40 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0b.
@@ -1855,6 +1855,76 @@ I read your 2b section in WRITEUP.md and checked it against the run. Two things 
 2. **Your answer says "3/5 matched the datasets label",** but your table's "Matched the dataset's label?" column has "Yes" in two rows (4 and 5).
 
 Both fixes go in WRITEUP.md, in your editor. After that, 2b's table and answers are complete.
+
+**User:**
+fixed it, check again
+
+**Claude:**
+- 🔧 `Bash` — grep -n -A18 "## 2b. Check the evidence yourself" WRITEUP.md
+
+  ```
+  180:## 2b. Check the evidence yourself
+  181-
+  182-Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.
+  183-
+  184-| # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
+  185-|---|---|---|---|---|---|
+  186-| 1 | Gregg Rolie and Rob Tyner | Refuted | No | Yes | The quote calls Rolie a keyboardist, which contradicts the claim. |
+  187-| 2 | Patrick Mercer was suspended | Refuted | No | Yes | The quote shows he resigned before any suspension began. |
+  188-| 4 | Queen Medb of Connacht | Supported | Yes | Yes | Quotes show the invasion of Ulster and Scots spoken there. |
+  189-| 5 | John McTiernan is the director | Refuted | Yes | Yes | The quoted cast list leaves out Vonda McIntyre. |
+  190-| 8 | Ian Hunter from Mott | Refuted | Yes | Partly | Birth dates are fine, but the quote only shows a dedication to George, so the missing wife is an absence rather than a contradiction. |
+  191-
+  ... (7 more lines)
+  ```
+
+- 🔧 `Bash` — grep -n -o -m 8 '^{"claim": "[^"]\{0,30\}\|"verdict": "[a-z'"'"' ]*", "evidence"' runs/part2/agent.jsonl
+
+  ```
+  1:{"claim": "Gregg Rolie and Rob Tyner, are
+  1:"verdict": "refuted", "evidence"
+  1:"verdict": "refuted", "evidence"
+  2:{"claim": "Patrick Mercer was suspended i
+  2:"verdict": "refuted", "evidence"
+  2:"verdict": "refuted", "evidence"
+  3:{"claim": "This man directed the film Eve
+  3:"verdict": "doesn't say", "evidence"
+  3:"verdict": "doesn't say", "evidence"
+  4:{"claim": "Queen Medb of Connacht made he
+  4:"verdict": "supported", "evidence"
+  4:"verdict": "supported", "evidence"
+  ... (12 more lines)
+  ```
+
+- 🔧 `Bash` — grep -n -o -m 8 '"correct": [a-z]*' runs/part2/agent.jsonl
+
+  ```
+  1:"correct": false
+  2:"correct": false
+  3:"correct": false
+  4:"correct": true
+  5:"correct": true
+  6:"correct": false
+  7:"correct": false
+  8:"correct": true
+  ```
+
+I checked your 2b section against runs/part2/agent.jsonl. These are the first eight claims in the run, with the agent's verdict and whether it matched the dataset's label:
+
+```
+1: Gregg Rolie and Rob Tyner, are    refuted      matched: false
+2: Patrick Mercer was suspended i    refuted      matched: false
+3: This man directed the film Eve    doesn't say  matched: false
+4: Queen Medb of Connacht made he    supported    matched: true
+5: John McTiernan is the director    refuted      matched: true
+6: Spawn, a fictional character w    doesn't say  matched: false
+7: The Formula One World Champion    doesn't say  matched: false
+8: Ian Hunter from Mott the Hoopl    refuted      matched: true
+```
+
+Your five rows (1, 2, 4, 5, 8) are the right claims. Their verdicts and "Matched" cells agree with the run. The "3/5 matched" in your answer agrees with your table. Both questions have answers.
+
+Part 3 is extra credit. If you do it, the next step is 3a, "Sort the failures": paste its prompt from the homework page into this chat, or use its command for a new session. Either way, submit your work yourself, as the README's Submitting section says.
 
 <!-- end-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b -->
 
