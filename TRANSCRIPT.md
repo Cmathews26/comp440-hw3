@@ -228,7 +228,7 @@ The other way is to use the 0b command the page shows. Paste it into a terminal 
 <!-- transcript-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b | 2026-12-24T20:33:59.278Z -->
 ## Session `75a9e1ee` — 2026-12-24 20:33:59
 
-*34 user turns. Tool output shortened; reasoning omitted.*
+*38 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0b.
@@ -1648,6 +1648,174 @@ uv run python evaluate.py data/eval.jsonl --out runs/part2
 
 It takes about 10 minutes and costs about 28 cents. Keep that tab open and your laptop awake until it ends with two tables, and don't change instructions.md while it runs. Tell me when it has started.
 
+**User:**
+Start step 2a. Read .workbench/2a.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Read` — /Users/colinmathews/comp440-hw3/.workbench/2a.md
+
+  ```
+  253	# This session: one step of the assignment
+  254	
+  255	You help with one step, and only this one: 2a, "Compare accuracy", in Part 2 (The agent against the baselines).
+  256	What this step is, as the page says it under the step's title: In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims. You comp...
+  257	This step takes about 25 minutes, as the page says. Say so if the student asks.
+  258	The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  259	each with its own Claude Code session, and this step's instructions, which say:
+  260	
+  261	<step-instructions>
+  262	In this step you find out how often each of the three versions matched the dataset's label on your 100
+  263	evaluation claims. You compare those numbers with your predictions from 1e.
+  264	
+  ... (139 more lines)
+  ```
+
+- 🔧 `Bash` — ls runs/part2
+
+  ```
+  agent.jsonl
+  no-tools.jsonl
+  one-search.jsonl
+  report.txt
+  run.json
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2a status "Full run finished; waiting for you to read Accuracy"
+
+  ```
+  The page now says: Full run finished; waiting for you to read Accuracy
+  ```
+
+I'm now on step 2a.
+
+In this step you find out how often each of the three versions matched the dataset's label on your 100 evaluation claims, and compare that with your predictions from 1e. The full run has finished: runs/part2/report.txt is there. Next, open "Results" at the top of the homework page, then "runs/part2", and read "Accuracy". When you're ready, ask me to paste the report into WRITEUP.md under 2a.
+
+**User:**
+go
+
+**Claude:**
+- 🔧 `Read` — /Users/colinmathews/comp440-hw3/runs/part2/report.txt
+
+  ```
+  1	Share of claims where the verdict matched the label:
+  2	
+  3	                          no-tools  one-search       agent
+  4	HoVer, 2 articles         20/34       17/34       22/34   
+  5	HoVer, 3 articles         23/33       16/33       25/33   
+  6	HoVer, 4 articles         18/33       17/33       18/33   
+  7	All                       61/100      50/100      65/100  
+  8	
+  9	HoVer, supported          15/50        0/50       26/50   
+  10	HoVer, not supported      46/50       50/50       39/50   
+  11	
+  12	Average per claim:
+  ... (8 more lines)
+  ```
+
+- 🔧 `Bash` — grep -n -A12 "## 2a. Compare accuracy" WRITEUP.md
+
+  ````
+  140:## 2a. Compare accuracy
+  141-
+  142-Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.
+  143-
+  144-```
+  145-```
+  146-
+  147-How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
+  148-
+  149->
+  150-
+  151-Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
+  ... (1 more line)
+  ````
+
+- 🔧 `Edit` — /Users/colinmathews/comp440-hw3/WRITEUP.md
+
+  ```
+  The file /Users/colinmathews/comp440-hw3/WRITEUP.md has been updated successfully. (note: the file had been modified on disk since you last read it — the edit applied cleanly, but the file contains...
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2a status "Report pasted; waiting for your answers in WRITEUP.md"
+
+  ```
+  The page now says: Report pasted; waiting for your answers in WRITEUP.md
+  ```
+
+I pasted the report of your full run, word for word, into the empty block under 2a in WRITEUP.md:
+
+```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         20/34       17/34       22/34   
+HoVer, 3 articles         23/33       16/33       25/33   
+HoVer, 4 articles         18/33       17/33       18/33   
+All                       61/100      50/100      65/100  
+
+HoVer, supported          15/50        0/50       26/50   
+HoVer, not supported      46/50       50/50       39/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.4
+one-search                   2.0       4.4
+agent                        5.8       9.7
+
+Results with no verdict: 1 (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under "Claims with no verdict, or that stopped with an error".
+```
+
+Next, in the results viewer, open runs/part2 and read "Accuracy". Then type your answers to the three 2a questions in WRITEUP.md, in your editor. You don't need to reply here, but you can ask how to read any row.
+
+**User:**
+Start step 2b. Read .workbench/2b.md and follow it from now on, in place of your instructions for any other step.
+
+**Claude:**
+- 🔧 `Read` — /Users/colinmathews/comp440-hw3/.workbench/2b.md
+
+  ```
+  253	# This session: one step of the assignment
+  254	
+  255	You help with one step, and only this one: 2b, "Check the evidence yourself", in Part 2 (The agent against the baselines).
+  256	What this step is, as the page says it under the step's title: In this step you find out whether the agent's quoted evidence really supports its verdicts.
+  257	This step takes about 35 minutes, as the page says. Say so if the student asks.
+  258	The student talks to you in a terminal. Beside it, a web page shows every step of the assignment,
+  259	each with its own Claude Code session, and this step's instructions, which say:
+  260	
+  261	<step-instructions>
+  262	In this step you find out whether the agent's quoted evidence really supports its verdicts.
+  263	
+  264	**Words in this step:** The *evidence* is the sentences the agent quoted from Wikipedia.
+  ... (138 more lines)
+  ```
+
+- 🔧 `Bash` — python3 .workbench/page.py 2b status "Waiting for you to check the five claims' evidence"
+
+  ```
+  The page now says: Waiting for you to check the five claims' evidence
+  ```
+
+I'm now on step 2b.
+
+In this step you find out whether the agent's quoted evidence really supports its verdicts. The first task is to check the evidence for five claims, in the results viewer. Open "Results" at the top of the homework page, then "runs/part2". Click "Clear the filters", set "Verdict" in "The agent" box to "supported or refuted", and leave "Order" at "Order of the claims file". Rows 1 to 5 are your five claims. Fill in each one's row of the table under 2b in WRITEUP.md, in your editor. You can ask me to show any claim's verdict and quotes, or a page as the agent read it.
+
+**User:**
+Give me the resultsviewer
+
+**Claude:**
+- 🔧 `Bash` — cat .workbench/server.json; curl -s http://127.0.0.1:8450/api/ping
+
+  ```
+  {"port": 8450}{"repo": "/Users/colinmathews/comp440-hw3"}
+  ```
+
+The homework page is running at:
+
+http://127.0.0.1:8450
+
+Open it in your browser and click "Results" at the top. That's the results viewer. Then click "runs/part2", and follow the filter steps: "Clear the filters", "Verdict" set to "supported or refuted", and "Order" left at "Order of the claims file".
+
 <!-- end-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b -->
 
 # 0c. Give it one search
@@ -1677,6 +1845,14 @@ This step was done in the conversation under 0b, session `75a9e1ee`, from the me
 # 1e. Start the full run, and predict
 
 This step was done in the conversation under 0b, session `75a9e1ee`, from the message “Start step 1e.”
+
+# 2a. Compare accuracy
+
+This step was done in the conversation under 0b, session `75a9e1ee`, from the message “Start step 2a.”
+
+# 2b. Check the evidence yourself
+
+This step was done in the conversation under 0b, session `75a9e1ee`, from the message “Start step 2b.”
 
 # Other Claude sessions in this folder
 

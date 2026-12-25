@@ -1,0 +1,92 @@
+{
+  "step": "2a",
+  "title": "Compare accuracy",
+  "session_id": null,
+  "conversations": [
+    "75a9e1ee-5c9a-486d-a505-962ef123d50b"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "The full run is finished",
+      "reached": true
+    },
+    {
+      "text": "The report and your answers are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.",
+      "answer": "Share of claims where the verdict matched the label:\n\n                          no-tools  one-search       agent\nHoVer, 2 articles         20/34       17/34       22/34   \nHoVer, 3 articles         23/33       16/33       25/33   \nHoVer, 4 articles         18/33       17/33       18/33   \nAll                       61/100      50/100      65/100  \n\nHoVer, supported          15/50        0/50       26/50   \nHoVer, not supported      46/50       50/50       39/50   \n\nAverage per claim:\n\n                         lookups   seconds\nno-tools                     0.0       3.4\none-search                   2.0       4.4\nagent                        5.8       9.7\n\nResults with no verdict: 1 (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under \"Claims with no verdict, or that stopped with an error\".",
+      "written_by": "Claude, in 2a's session"
+    },
+    {
+      "question": "How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.",
+      "answer": "I underestimated the no-tools version and overestimated the performance of both the one-search version and the agent. I was furthest off on the agent's performance for claims requiring four articles, where I predicted 80% accuracy but it achieved only 54.5%, a difference of 25.5 percentage points. I also expected accuracy to consistently decrease as the number of articles increased, but both the agent and the no-tools version performed best on claims requiring three articles.\n\nMy lookup prediction was much more accurate. I predicted an average of 6 lookups per claim, and the agent averaged 5.8. This suggests that I correctly estimated how much research the agent would perform but overestimated how effectively it would use that information to reach the correct verdict.",
+      "written_by": "the student"
+    },
+    {
+      "question": "Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?",
+      "answer": "No, the gap does not consistently grow with the number of articles. For two articles, the agent outperformed the one-search baseline by 14.7 percentage points. For three articles, the gap increased to 27.3 percentage points (75.8% vs. 48.5%), but for four articles, it decreased to just 3.0 percentage points. One possible explanation is that the agent benefits from multiple lookups when verifying moderately complex claims, but struggles to connect evidence across four articles.",
+      "written_by": "the student"
+    },
+    {
+      "question": "The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?",
+      "answer": "The no-tools baseline achieved 61% overall accuracy, getting 58.8% of two-article claims, 69.7% of three-article claims, and 54.5% of four-article claims correct. It performed surprisingly well considering it didn't read, and finished only four percentage points behind the agent. These numbers suggest that some claims can be answered using prior knowledge or patterns in how the claims are written. However, it correctly classified 46 out of 50 unsupported claims compared to only 15 out of 50 supported claims, suggesting that much of its success came from favoring the unsupported verdict as opposed to actually verifying facts.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "mark",
+      "reached": [
+        "The full run is finished"
+      ],
+      "time": "2026-12-24T17:25:53-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Listed files",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T17:26:41-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "go",
+      "time": "2026-12-24T17:26:50-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Show the 2a section of WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "time": "2026-12-24T17:26:52-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Edited WRITEUP.md",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "The report and your answers are in WRITEUP.md"
+      ],
+      "time": "2026-12-24T17:26:55-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-24T17:26:42-08:00",
+      "kind": "status",
+      "text": "Full run finished; waiting for you to read Accuracy"
+    },
+    {
+      "time": "2026-12-24T17:26:56-08:00",
+      "kind": "status",
+      "text": "Report pasted; waiting for your answers in WRITEUP.md"
+    }
+  ],
+  "turns": 2
+}

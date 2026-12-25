@@ -142,19 +142,40 @@ How many lookups will the agent make per claim, on average? Why?
 Ask Claude to paste the report of your full run, from `runs/part2/report.txt`, into the empty block below.
 
 ```
+Share of claims where the verdict matched the label:
+
+                          no-tools  one-search       agent
+HoVer, 2 articles         20/34       17/34       22/34   
+HoVer, 3 articles         23/33       16/33       25/33   
+HoVer, 4 articles         18/33       17/33       18/33   
+All                       61/100      50/100      65/100  
+
+HoVer, supported          15/50        0/50       26/50   
+HoVer, not supported      46/50       50/50       39/50   
+
+Average per claim:
+
+                         lookups   seconds
+no-tools                     0.0       3.4
+one-search                   2.0       4.4
+agent                        5.8       9.7
+
+Results with no verdict: 1 (for example a refusal, or out of lookups). They count as wrong. The results viewer lists them on this run's page, under "Claims with no verdict, or that stopped with an error".
 ```
 
 How do the results compare with your predictions? Where were you furthest off? Use the numbers from your run, by number of articles.
 
->
+> I underestimated the no-tools version and overestimated the performance of both the one-search version and the agent. I was furthest off on the agent's performance for claims requiring four articles, where I predicted 80% accuracy but it achieved only 54.5%, a difference of 25.5 percentage points. I also expected accuracy to consistently decrease as the number of articles increased, but both the agent and the no-tools version performed best on claims requiring three articles.
+
+My lookup prediction was much more accurate. I predicted an average of 6 lookups per claim, and the agent averaged 5.8. This suggests that I correctly estimated how much research the agent would perform but overestimated how effectively it would use that information to reach the correct verdict.
 
 Does the gap between the agent and the one-search baseline grow with the number of articles? What in the claims or the traces explains what you see?
 
->
+> No, the gap does not consistently grow with the number of articles. For two articles, the agent outperformed the one-search baseline by 14.7 percentage points. For three articles, the gap increased to 27.3 percentage points (75.8% vs. 48.5%), but for four articles, it decreased to just 3.0 percentage points. One possible explanation is that the agent benefits from multiple lookups when verifying moderately complex claims, but struggles to connect evidence across four articles.
 
 The no-tools baseline read nothing. How did it do, and what does that tell you about these claims?
 
->
+> The no-tools baseline achieved 61% overall accuracy, getting 58.8% of two-article claims, 69.7% of three-article claims, and 54.5% of four-article claims correct. It performed surprisingly well considering it didn't read, and finished only four percentage points behind the agent. These numbers suggest that some claims can be answered using prior knowledge or patterns in how the claims are written. However, it correctly classified 46 out of 50 unsupported claims compared to only 15 out of 50 supported claims, suggesting that much of its success came from favoring the unsupported verdict as opposed to actually verifying facts.
 
 ## 2b. Check the evidence yourself
 
@@ -162,19 +183,19 @@ Fill in one row for each of the first five claims in your full run, in the order
 
 | # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Gregg Rolie and Rob Tyner, are not a keyboardist | Refuted | No | Partly | Quote confirms Rolie is a keyboardist, but nothing says Tyner is. The agent read the claim as "neither is," while the label shows "not both are." |
+| 2 | Patrick Mercer was suspended in April 2014 | Refuted | No | Partly | Quotes show Mercer resigned before any suspension took effect. That is true, but a strict reading that conflicts with the label. |
+| 3 | This man directed the film Eve's Leaves | Doesn't say | No | Partly | Quotes cover the directors and Demy's musicals, but nothing compares their actual musical counts. One quote came from a search snippet instead of a page the agent read. |
+| 4 | Queen Medb of Connacht made her invasion | Supported | Yes | Yes | Quotes cover both halves: Medb's war on Ulster and Scots being spoken in parts of Ulster. |
+| 5 | John McTiernan is the director of 1999 American heist film | Refuted | Yes | Yes | Quotes show the film's stars don't include Vonda N. McIntyre, which refutes the claim. The Boehmer detail went unchecked but didn't matter. |
 
 Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
 
->
+> 3/5 matched the datasets label, and I didn't think that any of those fully had quoted evidence that supported the verdict. As I explained above, there are holes in each of the traces mentioned.
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
->
+> It's probably not the best because it has no indicator of whether 
 
 # Part 3 (extra credit): Why the agent fails, and one change
 
