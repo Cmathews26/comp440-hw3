@@ -183,19 +183,19 @@ Fill in one row for each of the first five claims in your full run, in the order
 
 | # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Gregg Rolie and Rob Tyner | Refuted | No | Yes | The quote calls Rolie a keyboardist, which contradicts the claim. |
+| 2 | Patrick Mercer was suspended | Refuted | No | Yes | The quote shows he resigned before any suspension began. |
+| 4 | Queen Medb of Connacht | Supported | Yes | Yes | Quotes show the invasion of Ulster and Scots spoken there. |
+| 5 | John McTiernan is the director | Refuted | Yes | Yes | The quoted cast list leaves out Vonda McIntyre. |
+| 8 | Ian Hunter from Mott | Refuted | Yes | Partly | Birth dates are fine, but the quote only shows a dedication to George, so the missing wife is an absence rather than a contradiction. |
 
 Of the five, how many matched the dataset's label, and for how many of those does the quoted evidence support the verdict?
 
->
+>3/5 matched, and 2 of those have quoted evidence that supports the verdict. 
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
->
+> Probably not because accuracy doesn't include any indication of whether the agent reached its conclusion in the proper manner.
 
 # Part 3 (extra credit): Why the agent fails, and one change
 
