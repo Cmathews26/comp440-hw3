@@ -228,7 +228,7 @@ The other way is to use the 0b command the page shows. Paste it into a terminal 
 <!-- transcript-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b | 2026-12-24T20:33:59.278Z -->
 ## Session `75a9e1ee` — 2026-12-24 20:33:59
 
-*38 user turns. Tool output shortened; reasoning omitted.*
+*39 user turns. Tool output shortened; reasoning omitted.*
 
 **User:**
 Start step 0b.
@@ -1815,6 +1815,46 @@ The homework page is running at:
 http://127.0.0.1:8450
 
 Open it in your browser and click "Results" at the top. That's the results viewer. Then click "runs/part2", and follow the filter steps: "Clear the filters", "Verdict" set to "supported or refuted", and "Order" left at "Order of the claims file".
+
+**User:**
+Done with part 2
+
+**Claude:**
+- 🔧 `Bash` — grep -n -A30 "## 2b. Check the evidence yourself" WRITEUP.md
+
+  ```
+  180:## 2b. Check the evidence yourself
+  181-
+  182-Fill in one row for each of the first five claims in your full run, in the order of the claims file, where the agent's verdict is *supported* or *refuted*.
+  183-
+  184-| # | Claim (first few words) | Agent's verdict | Matched the dataset's label? | Does the quoted evidence support that verdict? | Why or why not |
+  185-|---|---|---|---|---|---|
+  186-| 1 | Gregg Rolie and Rob Tyner, are not a keyboardist | Refuted | No | Partly | Quote confirms Rolie is a keyboardist, but nothing says Tyner is. The agent read the claim as "neither is," whil...
+  187-| 2 | Patrick Mercer was suspended in April 2014 | Refuted | No | Partly | Quotes show Mercer resigned before any suspension took effect. That is true, but a strict reading that conflicts with ...
+  188-| 3 | This man directed the film Eve's Leaves | Doesn't say | No | Partly | Quotes cover the directors and Demy's musicals, but nothing compares their actual musical counts. One quote came from...
+  189-| 4 | Queen Medb of Connacht made her invasion | Supported | Yes | Yes | Quotes cover both halves: Medb's war on Ulster and Scots being spoken in parts of Ulster. |
+  190-| 5 | John McTiernan is the dir...
+  ... (19 more lines)
+  ```
+
+- 🔧 `Bash` — grep -n -o "directed the film Eve's Leaves" runs/part2/agent.jsonl
+
+  ```
+  3:directed the film Eve's Leaves
+  ```
+
+- 🔧 `Read` — /Users/colinmathews/comp440-hw3/runs/part2/agent.jsonl
+
+  ```
+  3	{"claim": "This man directed the film Eve's Leaves. He is not noted for directing more musicals than the director of the 1980 film Break of Day.", "verdict": "doesn't say", "evidence": ["The film...
+  ```
+
+I read your 2b section in WRITEUP.md and checked it against the run. Two things don't match:
+
+1. **Row 3 ("This man directed the film Eve's Leaves") has the verdict *doesn't say*.** Line 3 of runs/part2/agent.jsonl shows `"verdict": "doesn't say"`. The five claims are the first five where the verdict is *supported* or *refuted*, so this claim isn't one of them. In the results viewer, check that "Verdict" in "The agent" box is set to "supported or refuted", with "Order" at "Order of the claims file". Rows 1 to 5 of that list are the five.
+2. **Your answer says "3/5 matched the datasets label",** but your table's "Matched the dataset's label?" column has "Yes" in two rows (4 and 5).
+
+Both fixes go in WRITEUP.md, in your editor. After that, 2b's table and answers are complete.
 
 <!-- end-session: 75a9e1ee-5c9a-486d-a505-962ef123d50b -->
 

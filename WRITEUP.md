@@ -195,7 +195,7 @@ Of the five, how many matched the dataset's label, and for how many of those doe
 
 Is accuracy alone a good measure of this agent? Why or why not?
 
-> It's probably not the best because it has no indicator of whether 
+> It's probably not the best because it has no indicator of whether the agent reached the verdict in a proper manner. 
 
 # Part 3 (extra credit): Why the agent fails, and one change
 
