@@ -1,0 +1,6 @@
+{"tool": "search", "input": {"query": "the rolling stones"}}
+{"tool": "search", "input": {"query": "Vic & Anthony's Steakhouse"}}
+{"tool": "wikidata", "input": {"entity": "Landry's", "property": "the California Club"}}
+{"tool": "wikidata", "input": {"entity": "Landry's", "property": "owned by"}}
+{"tool": "search", "input": {"query": "Landry's, Inc"}}
+{"tool": "search", "input": {"query": "Golden Nugget Casinos"}}

@@ -1,0 +1,58 @@
+{
+  "step": "1e",
+  "title": "Start the full run, and predict",
+  "session_id": null,
+  "conversations": [
+    "75a9e1ee-5c9a-486d-a505-962ef123d50b"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "The full run has started",
+      "reached": true
+    },
+    {
+      "text": "Your predictions and answer are in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "Predict the share of claims each version will get right (its verdict matches the dataset's label), as a percentage. A guess is fine; the reasons are what I grade.",
+      "answer": "No tools | 60% | 50% | 40% | The model relies entirely on prior knowledge and is more likely to make mistakes as claims become more complex.\nOne search | 75% | 65% | 55% | One search gives relevant evidence, but it might not contain enough information to verify every part of the claim.\nAgent | 90% | 85% | 80% | The agent can/will break claims into smaller pieces, perform multiple lookups, and gather evidence from different sources before reaching a verdict.",
+      "written_by": "the student"
+    },
+    {
+      "question": "How many lookups will the agent make per claim, on average? Why?",
+      "answer": "I would guess 4-6 beacuse I ask it to break claims into smaller verifiable statements.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "mark",
+      "reached": [
+        "Your predictions and answer are in WRITEUP.md"
+      ],
+      "time": "2026-12-24T17:15:04-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Listed files",
+      "status": "error",
+      "file": null,
+      "reached": [
+        "The full run has started"
+      ],
+      "time": "2026-12-24T17:15:29-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-24T17:15:30-08:00",
+      "kind": "status",
+      "text": "Waiting for you to start the full run"
+    }
+  ],
+  "turns": 1
+}

@@ -65,15 +65,22 @@ The Background and an example outline are under 1a on the homework page, and in 
 Write your outline of the loop in the code block: what it remembers, what it repeats, and every way it stops.
 
 ```
+Ask the model for a reply and perform its requested lookups individually, saving each result and increasing the counter after each lookup. Send all results together before asking the model again. If the reply also contains an answer, return it after processing the lookups and stop. If the requested lookups exceed the remaining allowance, perform only those within the limit and report the skipped lookups. Once the limit is reached without an answer, ask the model one final time using the information collected. If it provides an answer, return it and stop. If it requests additional lookups instead, stop with no verdict.
 ```
 
 List each thing your loop remembers from one turn to the next, and say what would go wrong without it.
 
->
+> - Original claim: Without it, the model would forget what it is trying to verify.
+- Model instructions: Without them, the model would forget the rules it needs to follow.
+- Previous lookup requests: Without them, the model might repeat searches unnecessarily.
+- Previous lookup results: Without them, the model would lose the evidence it has gathered.
+- Skipped lookup notifications: Without them, the model would not know which requested searches were not performed.
+- Lookup counter: Without it, the agent would lose track of how many lookups it has performed.
+- Lookup limit: Without it, the agent could continue searching indefinitely.
 
 Now open `reference_loop.py` and compare it with your loop. Describe one difference in the code, and how it changes what the agent does.
 
->
+>My loop processes all requested lookups before accepting an answer, while the reference immediately accepts an answer before performing any lookups.
 
 ## 1b. Be the agent
 
@@ -83,11 +90,16 @@ List your lookups, in order. Ask Claude to paste every column but the last from 
 
 | # | Tool | What you asked for | Why you chose it |
 |---|---|---|---|
-| 1 | | | |
+| 1 | search | query: "the rolling stones" | misunderstanding|
+| 2 | search | query: "Vic & Anthony's Steakhouse" |Wanted more info on the steakhouse |
+| 3 | wikidata | entity: "Landry's", property: "the California Club" | Tried to find something on Cal Club|
+| 4 | wikidata | entity: "Landry's", property: "owned by" |Same deal as the last one |
+| 5 | search | query: "Landry's, Inc" | More info on Landry's|
+| 6 | search | query: "Golden Nugget Casinos" | Following trail from last one|
 
 What is your verdict on the claim, and which sentence or sentences from what you read is it based on?
 
->
+> Landry's owns the restaurant, not the casino. Could not verify the California Club part of it. Based on the fact that I read Landry's owns Golden Nugget Restaurants not casinos. 
 
 ## 1c. Watch the agent work
 
@@ -95,19 +107,19 @@ List the three traces you read closely. At least one should be a claim the agent
 
 | # | Claim (first few words) | Articles | Did it match the dataset's label? | Did it get there for a good reason? Why or why not |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 |Myles Kennedy and Robert Palmer |2 articles |Yes | Both articles describe Myles Kennedy as a singer and songwriter (Kennedy also a guitarist) and Robert Palmer as a singer and songwriter. Wikidata lists "musician" for both, and "singer-songwriter" for both, so all three occupations are shared, though Palmer's Wikidata entry doesn't list "singer" separately|
+| 2 |Scotland holds both |3 articles |No |The claim is ambiguous: it doesn't name the landmark. |
+| 3 | The quartets that released| 3 articles|Yes|One Thousand Years of Trouble is by Age of Chance, described as an alternative rock-dance band, and Vector is by Haken, described as a progressive metal band; neither article says the group is a quartet, and the Haken article calls it metal rather than rock, so the claim can't be confirmed as stated. |
 
 Which trace did you find most interesting, and what did the agent do well or badly in it?
 
->
+>I found the last one most interesting as I wouldn't expect it to make that ruling based on such a small piece of information. 
 
 ## 1d. Write the agent's instructions
 
 What changed in the agent's traces after you wrote your instructions? Give one claim as an example.
 
->
+> The agent's traces were longer. In the quartets claim, the agent took an extra lookup to come to the same conclusion as before. 
 
 ## 1e. Start the full run, and predict
 
@@ -115,13 +127,13 @@ Predict the share of claims each version will get right (its verdict matches the
 
 | Version | 2 articles | 3 articles | 4 articles | Why you think so |
 |---|---|---|---|---|
-| No tools | | | | |
-| One search | | | | |
-| Agent | | | | |
+| No tools | 60% | 50% | 40% | The model relies entirely on prior knowledge and is more likely to make mistakes as claims become more complex. |
+| One search | 75% | 65% | 55% | One search gives relevant evidence, but it might not contain enough information to verify every part of the claim. |
+| Agent | 90% | 85% | 80% | The agent can/will break claims into smaller pieces, perform multiple lookups, and gather evidence from different sources before reaching a verdict. |
 
 How many lookups will the agent make per claim, on average? Why?
 
->
+> I would guess 4-6 beacuse I ask it to break claims into smaller verifiable statements. 
 
 # Part 2: The agent against the baselines
 

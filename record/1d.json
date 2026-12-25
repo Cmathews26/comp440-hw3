@@ -1,0 +1,92 @@
+{
+  "step": "1d",
+  "title": "Write the agent's instructions",
+  "session_id": null,
+  "conversations": [
+    "75a9e1ee-5c9a-486d-a505-962ef123d50b"
+  ],
+  "complete": true,
+  "checkpoints": [
+    {
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\"",
+      "reached": true
+    },
+    {
+      "text": "The second run on your 12 development claims is saved",
+      "reached": true
+    },
+    {
+      "text": "Your answer is in WRITEUP.md",
+      "reached": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "What changed in the agent's traces after you wrote your instructions? Give one claim as an example.",
+      "answer": "The agent's traces were longer. In the quartets claim, the agent took an extra lookup to come to the same conclusion as before.",
+      "written_by": "the student"
+    }
+  ],
+  "record": [
+    {
+      "kind": "asked",
+      "text": "Check",
+      "time": "2026-12-24T17:07:16-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Looked at a git diff",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+      ],
+      "time": "2026-12-24T17:07:17-08:00"
+    },
+    {
+      "kind": "asked",
+      "text": "Go",
+      "time": "2026-12-24T17:07:31-08:00"
+    },
+    {
+      "kind": "ran",
+      "text": "Ran evaluate.py data/dev.jsonl --methods agent",
+      "status": "ok",
+      "file": null,
+      "reached": [
+        "The second run on your 12 development claims is saved",
+        "Your answer is in WRITEUP.md"
+      ],
+      "time": "2026-12-24T17:07:33-08:00"
+    }
+  ],
+  "told_the_page": [
+    {
+      "time": "2026-12-24T17:04:37-08:00",
+      "kind": "status",
+      "text": "Waiting for your instructions in instructions.md"
+    },
+    {
+      "time": "2026-12-24T17:07:19-08:00",
+      "kind": "checkpoint",
+      "n": 1,
+      "text": "Your own instructions are in instructions.md, and say: how to break a claim into pieces; when to use wikidata; when to stop; when to answer \"doesn't say\""
+    },
+    {
+      "time": "2026-12-24T17:07:19-08:00",
+      "kind": "status",
+      "text": "Instructions written; waiting to run the agent again"
+    },
+    {
+      "time": "2026-12-24T17:07:33-08:00",
+      "kind": "status",
+      "text": "Running the agent on your 12 claims with your instructions"
+    },
+    {
+      "time": "2026-12-24T17:08:29-08:00",
+      "kind": "status",
+      "text": "Run saved; waiting for you to compare the two runs"
+    }
+  ],
+  "turns": 3
+}
